@@ -1,0 +1,206 @@
+﻿id,via_prisma,base_consolidada,ano,doi_normalizado,status_etapa1,status_etapa2,incluido_final
+E001,Via 1 (Bases indexadas),Web of Science,2025,10.1007/978-3-031-92608-2_5,excluir,nao_aplicavel_excluido_etapa1,nao
+E002,Via 1 (Bases indexadas),Web of Science,2025,10.1109/icassp49660.2025.10889188,excluir,nao_aplicavel_excluido_etapa1,nao
+E003,Via 1 (Bases indexadas),Web of Science,2023,10.1145/3625007.3627339,excluir,nao_aplicavel_excluido_etapa1,nao
+E004,Via 1 (Bases indexadas),Web of Science,2023,10.2196/43439,incluir_texto_completo,incluir,sim
+E005,Via 1 (Bases indexadas),Web of Science,2016,wos:000375636600003,excluir,nao_aplicavel_excluido_etapa1,nao
+E006,Via 1 (Bases indexadas),Web of Science,2025,10.1109/taffc.2025.3604562,excluir,nao_aplicavel_excluido_etapa1,nao
+E007,Via 1 (Bases indexadas),Web of Science,2025,wos:001650317200007,incluir_texto_completo,excluir,nao
+E008,Via 1 (Bases indexadas),Web of Science,2018,10.2196/mental.9631,excluir,nao_aplicavel_excluido_etapa1,nao
+E009,Via 1 (Bases indexadas),Web of Science,2025,10.1371/journal.pone.0315829,excluir,nao_aplicavel_excluido_etapa1,nao
+E010,Via 1 (Bases indexadas),Web of Science,2020,10.1007/s10803-019-04242-3,incluir_texto_completo,incluir,sim
+E011,Via 1 (Bases indexadas),Web of Science,2022,10.1145/3534583,excluir,nao_aplicavel_excluido_etapa1,nao
+E012,Via 1 (Bases indexadas),Web of Science,2024,10.1038/s41598-024-64372-2,excluir,nao_aplicavel_excluido_etapa1,nao
+E013,Via 1 (Bases indexadas),Web of Science,2023,10.2196/45267,incluir_texto_completo,incluir,sim
+E014,Via 1 (Bases indexadas),Web of Science; PubMed (reconciliado),2020,10.2196/22635,incluir_texto_completo,incluir,sim
+E015,Via 1 (Bases indexadas),Web of Science,2025,10.1016/j.actpsy.2025.105519,incluir_texto_completo,incluir,sim
+E016,Via 1 (Bases indexadas),Web of Science,2017,10.1007/978-3-319-65340-2_66,incluir_texto_completo,incluir,sim
+E017,Via 1 (Bases indexadas),Web of Science,2025,10.1007/978-3-031-94950-0_6,excluir,nao_aplicavel_excluido_etapa1,nao
+E018,Via 1 (Bases indexadas),Web of Science,2025,10.1109/access.2025.3566014,incluir_texto_completo,incluir,sim
+E019,Via 1 (Bases indexadas),Web of Science,2023,10.3389/fpsyt.2023.1192123,incluir_texto_completo,incluir,sim
+E020,Via 1 (Bases indexadas),Web of Science,2016,10.1007/s10639-014-9320-1,excluir,nao_aplicavel_excluido_etapa1,nao
+E021,Via 1 (Bases indexadas),Web of Science,2016,10.1016/j.pnpbp.2015.07.012,excluir,nao_aplicavel_excluido_etapa1,nao
+E022,Via 1 (Bases indexadas),Web of Science,2025,10.1016/j.ejpsy.2025.100300,incluir_texto_completo,excluir,nao
+E023,Via 1 (Bases indexadas),Web of Science,2022,10.1080/10410236.2020.1862396,incluir_texto_completo,excluir,nao
+E024,Via 1 (Bases indexadas),Scopus,2025,,excluir,nao_aplicavel_excluido_etapa1,nao
+E025,Via 1 (Bases indexadas),Scopus,2025,10.1007/s42979-025-04175-y,incluir_texto_completo,incluir,sim
+E026,Via 1 (Bases indexadas),Scopus,2025,10.5281/zenodo.15870219,incluir_texto_completo,excluir,nao
+E027,Via 1 (Bases indexadas),Scopus,2025,,excluir,nao_aplicavel_excluido_etapa1,nao
+E028,Via 1 (Bases indexadas),Scopus,2025,10.18178/wcse.2025.06.007,incluir_texto_completo,incluir,sim
+E029,Via 1 (Bases indexadas),Scopus,2024,10.1007/s10802-024-01206-9,incluir_texto_completo,excluir,nao
+E030,Via 1 (Bases indexadas),Scopus,2024,10.22266/ijies2024.0831.01,incluir_texto_completo,incluir,sim
+E031,Via 1 (Bases indexadas),Scopus,2024,,excluir,nao_aplicavel_excluido_etapa1,nao
+E032,Via 1 (Bases indexadas),Scopus,2024,,excluir,nao_aplicavel_excluido_etapa1,nao
+E033,Via 1 (Bases indexadas),Scopus,2024,,incluir_texto_completo,excluir,nao
+E034,Via 1 (Bases indexadas),Scopus,2023,,incluir_texto_completo,excluir,nao
+E035,Via 1 (Bases indexadas),Scopus,2023,,excluir,nao_aplicavel_excluido_etapa1,nao
+E036,Via 1 (Bases indexadas),Scopus,2023,,excluir,nao_aplicavel_excluido_etapa1,nao
+E037,Via 1 (Bases indexadas),Web of Science; PubMed (reconciliado),2026,10.1007/s10803-024-06709-4,excluir,nao_aplicavel_excluido_etapa1,nao
+E038,Via 1 (Bases indexadas),Web of Science,2026,10.1007/978-3-031-97257-7_8,excluir,nao_aplicavel_excluido_etapa1,nao
+E039,Via 1 (Bases indexadas),Web of Science,2026,10.1016/j.pmip.2026.100181,excluir,nao_aplicavel_excluido_etapa1,nao
+E040,Via 1 (Bases indexadas),Web of Science,2026,10.1145/3772363.3798867,excluir,nao_aplicavel_excluido_etapa1,nao
+E041,Via 1 (Bases indexadas),Web of Science,2026,10.1007/978-3-032-28819-6_7,excluir,nao_aplicavel_excluido_etapa1,nao
+E042,Via 1 (Bases indexadas),Web of Science,2026,10.1007/978-3-032-11317-7_8,excluir,nao_aplicavel_excluido_etapa1,nao
+E043,Via 1 (Bases indexadas),Scopus,2026,,excluir,nao_aplicavel_excluido_etapa1,nao
+E044,Via 1 (Bases indexadas),Scopus,2026,10.1145/3786304.3787875,incluir_texto_completo,incluir,sim
+E045,Via 1 (Bases indexadas),Scopus,2026,,excluir,nao_aplicavel_excluido_etapa1,nao
+E046,Via 1 (Bases indexadas),Scopus,2026,10.1007/978-3-032-18349-1_9,incluir_texto_completo,nao_recuperado_texto_integral,nao
+E047,Via 1 (Bases indexadas),Scopus,2026,,excluir,nao_aplicavel_excluido_etapa1,nao
+E048,Via 1 (Bases indexadas),Scopus,2026,10.1109/icict68280.2026.11510903,incluir_texto_completo,excluir,nao
+E049,Via 1 (Bases indexadas),Scopus,2026,,excluir,nao_aplicavel_excluido_etapa1,nao
+E050,Via 1 (Bases indexadas),IEEE Xplore,2019,ieee:8925073,excluir,nao_aplicavel_excluido_etapa1,nao
+E051,Via 1 (Bases indexadas),IEEE Xplore,2024,ieee:10910758,excluir,nao_aplicavel_excluido_etapa1,nao
+E052,Via 1 (Bases indexadas),IEEE Xplore,2020,ieee:9221339,excluir,nao_aplicavel_excluido_etapa1,nao
+E053,Via 1 (Bases indexadas),IEEE Xplore,2022,ieee:9931447,excluir,nao_aplicavel_excluido_etapa1,nao
+E054,Via 1 (Bases indexadas),IEEE Xplore,2018,ieee:8611596,excluir,nao_aplicavel_excluido_etapa1,nao
+E055,Via 1 (Bases indexadas),IEEE Xplore,2022,ieee:9183997,excluir,nao_aplicavel_excluido_etapa1,nao
+E056,Via 1 (Bases indexadas),IEEE Xplore,2020,ieee:9175782,excluir,nao_aplicavel_excluido_etapa1,nao
+E057,Via 1 (Bases indexadas),IEEE Xplore,2022,ieee:10039576,excluir,nao_aplicavel_excluido_etapa1,nao
+E058,Via 1 (Bases indexadas),IEEE Xplore,2023,10.1109/bigdata59044.2023.10386833,incluir_texto_completo,incluir,sim
+E059,Via 1 (Bases indexadas),IEEE Xplore,2017,ieee:9069059,excluir,nao_aplicavel_excluido_etapa1,nao
+E060,Via 1 (Bases indexadas),IEEE Xplore,2020,ieee:8319498,excluir,nao_aplicavel_excluido_etapa1,nao
+E061,Via 1 (Bases indexadas),IEEE Xplore,2021,ieee:8598852,excluir,nao_aplicavel_excluido_etapa1,nao
+E062,Via 1 (Bases indexadas),IEEE Xplore,2019,ieee:7930503,excluir,nao_aplicavel_excluido_etapa1,nao
+E063,Via 1 (Bases indexadas),IEEE Xplore,2023,ieee:10388145,excluir,nao_aplicavel_excluido_etapa1,nao
+E064,Via 1 (Bases indexadas),IEEE Xplore,2024,ieee:10580598,excluir,nao_aplicavel_excluido_etapa1,nao
+E065,Via 1 (Bases indexadas),IEEE Xplore; IEEE Xplore (v5 exp.),2026,10.1109/iciss71466.2026.11715253,incluir_texto_completo,incluir,sim
+E066,Via 1 (Bases indexadas),IEEE Xplore,2026,ieee:11697489,excluir,nao_aplicavel_excluido_etapa1,nao
+E067,Via 1 (Bases indexadas),IEEE Xplore,2023,ieee:10191849,excluir,nao_aplicavel_excluido_etapa1,nao
+E068,Via 1 (Bases indexadas),IEEE Xplore,2025,ieee:11375104,excluir,nao_aplicavel_excluido_etapa1,nao
+E069,Via 1 (Bases indexadas),IEEE Xplore,2025,ieee:11066266,excluir,nao_aplicavel_excluido_etapa1,nao
+E070,Via 1 (Bases indexadas),IEEE Xplore,2023,ieee:10421862,excluir,nao_aplicavel_excluido_etapa1,nao
+E071,Via 1 (Bases indexadas),IEEE Xplore; IEEE Xplore (v5 exp.),2025,ieee:11151239,excluir,nao_aplicavel_excluido_etapa1,nao
+E072,Via 1 (Bases indexadas),IEEE Xplore,2024,ieee:10436160,excluir,nao_aplicavel_excluido_etapa1,nao
+E073,Via 1 (Bases indexadas),IEEE Xplore,2017,ieee:8342809,excluir,nao_aplicavel_excluido_etapa1,nao
+E074,Via 1 (Bases indexadas),IEEE Xplore,2025,ieee:10834580,excluir,nao_aplicavel_excluido_etapa1,nao
+E075,Via 1 (Bases indexadas),IEEE Xplore,2023,ieee:10136120,excluir,nao_aplicavel_excluido_etapa1,nao
+E076,Via 1 (Bases indexadas),IEEE Xplore,2023,ieee:10334086,excluir,nao_aplicavel_excluido_etapa1,nao
+E077,Via 1 (Bases indexadas),IEEE Xplore,2026,ieee:11707011,excluir,nao_aplicavel_excluido_etapa1,nao
+E078,Via 1 (Bases indexadas),IEEE Xplore,2024,ieee:10695958,excluir,nao_aplicavel_excluido_etapa1,nao
+E079,Via 1 (Bases indexadas),IEEE Xplore,2024,ieee:10645897,excluir,nao_aplicavel_excluido_etapa1,nao
+E080,Via 1 (Bases indexadas),IEEE Xplore,2023,ieee:10193515,excluir,nao_aplicavel_excluido_etapa1,nao
+E081,Via 1 (Bases indexadas),IEEE Xplore; IEEE Xplore (v5 exp.),2024,ieee:10614406,excluir,nao_aplicavel_excluido_etapa1,nao
+E082,Via 1 (Bases indexadas),IEEE Xplore,2024,ieee:10543555,excluir,nao_aplicavel_excluido_etapa1,nao
+E083,Via 1 (Bases indexadas),IEEE Xplore,2025,ieee:11548479,excluir,nao_aplicavel_excluido_etapa1,nao
+E084,Via 1 (Bases indexadas),IEEE Xplore,2024,ieee:10920375,excluir,nao_aplicavel_excluido_etapa1,nao
+E085,Via 1 (Bases indexadas),IEEE Xplore,2026,ieee:11516611,excluir,nao_aplicavel_excluido_etapa1,nao
+E086,Via 1 (Bases indexadas),IEEE Xplore,2026,ieee:10685501,excluir,nao_aplicavel_excluido_etapa1,nao
+E087,Via 1 (Bases indexadas),IEEE Xplore,2025,ieee:11240101,excluir,nao_aplicavel_excluido_etapa1,nao
+E088,Via 1 (Bases indexadas),IEEE Xplore,2026,ieee:11434057,excluir,nao_aplicavel_excluido_etapa1,nao
+E089,Via 1 (Bases indexadas),IEEE Xplore,2023,ieee:10394090,excluir,nao_aplicavel_excluido_etapa1,nao
+E090,Via 1 (Bases indexadas),IEEE Xplore,2024,ieee:10613917,excluir,nao_aplicavel_excluido_etapa1,nao
+E091,Via 1 (Bases indexadas),IEEE Xplore,2024,ieee:10616312,excluir,nao_aplicavel_excluido_etapa1,nao
+E092,Via 1 (Bases indexadas),IEEE Xplore,2026,ieee:11435290,excluir,nao_aplicavel_excluido_etapa1,nao
+E093,Via 1 (Bases indexadas),IEEE Xplore,2023,ieee:10450025,excluir,nao_aplicavel_excluido_etapa1,nao
+E094,Via 1 (Bases indexadas),IEEE Xplore,2023,ieee:9506822,excluir,nao_aplicavel_excluido_etapa1,nao
+E095,Via 1 (Bases indexadas),IEEE Xplore; IEEE Xplore (v5 exp.),2026,ieee:11717149,excluir,nao_aplicavel_excluido_etapa1,nao
+E096,Via 1 (Bases indexadas),IEEE Xplore,2022,ieee:10070691,excluir,nao_aplicavel_excluido_etapa1,nao
+E097,Via 1 (Bases indexadas),IEEE Xplore,2025,ieee:11387517,excluir,nao_aplicavel_excluido_etapa1,nao
+E098,Via 1 (Bases indexadas),IEEE Xplore,2025,ieee:11018521,excluir,nao_aplicavel_excluido_etapa1,nao
+E099,Via 1 (Bases indexadas),Web of Science,2026,10.1145/3772318.3790540,incluir_texto_completo,incluir,sim
+E100,Via 1 (Bases indexadas),ACM Digital Library,2018,10.1145/3233547.3233632,excluir,nao_aplicavel_excluido_etapa1,nao
+E101,Via 1 (Bases indexadas),IEEE Xplore,2026,10.1109/i2itcon69735.2026.11747228,excluir,nao_aplicavel_excluido_etapa1,nao
+E102,Via 1 (Bases indexadas),IEEE Xplore,2025,10.1109/aciiw68946.2025.11761395,excluir,nao_aplicavel_excluido_etapa1,nao
+E103,Via 1 (Bases indexadas),IEEE Xplore,2025,10.1109/acii67994.2025.11771902,excluir,nao_aplicavel_excluido_etapa1,nao
+E104,Via 1 (Bases indexadas),IEEE Xplore,1998,10.1109/huics.1998.659988,excluir,nao_aplicavel_excluido_etapa1,nao
+E105,Via 1 (Bases indexadas),IEEE Xplore,2004,10.1016/j.intcom.2004.08.001,excluir,nao_aplicavel_excluido_etapa1,nao
+E106,Via 1 (Bases indexadas),IEEE Xplore,2009,10.1109/acii.2009.5349479,excluir,nao_aplicavel_excluido_etapa1,nao
+E107,Via 1 (Bases indexadas),IEEE Xplore,2026,10.1109/gem72276.2026.11747073,excluir,nao_aplicavel_excluido_etapa1,nao
+E108,Via 1 (Bases indexadas),Scopus (v5 exp.); Web of Science (v5 exp.); PubMed (v5 exp.); Snowballing histórico (v3),2026,10.2196/74440,incluir_texto_completo,incluir,sim
+E109,Via 2 (Snowballing exclusivo),Snowballing,2025,10.1145/3711075,incluir_texto_completo,incluir,sim
+E110,Via 2 (Snowballing exclusivo),Snowballing,2019,10.1111/jcpp.13132,excluir,nao_aplicavel_excluido_etapa1,nao
+E111,Via 2 (Snowballing exclusivo),Snowballing,2025,10.31083/rn37508,excluir,nao_aplicavel_excluido_etapa1,nao
+E112,Via 2 (Snowballing exclusivo),Snowballing,2026,10.1007/s10802-026-01439-w,excluir,nao_aplicavel_excluido_etapa1,nao
+E113,Via 2 (Snowballing exclusivo),Snowballing (backward de E004),2015,10.3115/v1/w15-1201,incluir_texto_completo,incluir,sim
+E114,Via 1 (Bases indexadas),ACL Anthology (EMNLP 2023); Scopus (v5 exp.); Web of Science (v5 exp.),2023,10.18653/v1/2023.emnlp-main.188,incluir_texto_completo,incluir,sim
+E115,Via 1 (Bases indexadas),ACL Anthology (Findings of ACL 2023),2023,10.18653/v1/2023.findings-acl.568,incluir_texto_completo,incluir,sim
+E116,Via 1 (Bases indexadas),ACL Anthology (RaPID @ LREC-COLING 2024),2024,https://aclanthology.org/2024.rapid-1.10/,incluir_texto_completo,incluir,sim
+E117,Via 1 (Bases indexadas),ACL Anthology (SMM4H-HeaRD 2026),2026,10.18653/v1/2026.smm4h-1.47,incluir_texto_completo,incluir,sim
+E118,Via 1 (Bases indexadas),ACL Anthology (CLPsych 2026),2026,10.18653/v1/2026.clpsych-1.15,incluir_texto_completo,excluir,nao
+E119,Via 1 (Bases indexadas),ACL Anthology (LOUHI 2022),2022,10.18653/v1/2022.louhi-1.21,incluir_texto_completo,excluir,nao
+E120,Via 1 (Bases indexadas),ACL Anthology (LOUHI 2021),2021,https://aclanthology.org/2021.louhi-1.7/,incluir_texto_completo,excluir,nao
+E121,Via 1 (Bases indexadas),Scopus (v5 exp.); Web of Science (v5 exp.); IEEE Xplore (v5 exp.),2026,10.1109/access.2026.3698962,incluir_texto_completo,incluir,sim
+E122,Via 1 (Bases indexadas),Scopus (v5 exp.); Web of Science (v5 exp.); PubMed (v5 exp.),2025,10.1371/journal.pone.0331856,incluir_texto_completo,incluir,sim
+E123,Via 1 (Bases indexadas),Scopus (v5 exp.); Web of Science (v5 exp.); PubMed (v5 exp.),2025,10.1371/journal.pone.0324369,incluir_texto_completo,excluir,nao
+E124,Via 1 (Bases indexadas),Scopus (v5 exp.); IEEE Xplore (v5 exp.),2026,10.1109/ccece68150.2026.11610099,incluir_texto_completo,excluir,nao
+E125,Via 1 (Bases indexadas),IEEE Xplore (v5 exp.),2026,10.1049/icp.2026.2526,incluir_texto_completo,excluir,nao
+E126,Via 2 (Snowballing exclusivo),Snowballing (Iter. 1/2 forward de E015),2026,10.3389/fpsyt.2026.1867179,incluir_texto_completo,excluir,nao
+E127,Via 2 (Snowballing exclusivo),Snowballing (Iter. 1/2 forward de E004),2025,10.3390/healthcare13192487,incluir_texto_completo,excluir,nao
+E128,Via 1 (Bases indexadas),Scopus (v5 exp.); Web of Science (v5 exp.),2026,10.1145/3778352,excluir,nao_aplicavel_excluido_etapa1,nao
+E129,Via 1 (Bases indexadas),Web of Science (v5 exp.),2026,10.1080/10410236.2026.2652419,excluir,nao_aplicavel_excluido_etapa1,nao
+E130,Via 1 (Bases indexadas),Scopus (v5 exp.); Web of Science (v5 exp.); PubMed (v5 exp.),2026,10.1371/journal.pone.0357837,excluir,nao_aplicavel_excluido_etapa1,nao
+E131,Via 1 (Bases indexadas),Scopus (v5 exp.); Web of Science (v5 exp.); PubMed (v5 exp.),2026,10.1177/07067437251411023,excluir,nao_aplicavel_excluido_etapa1,nao
+E132,Via 1 (Bases indexadas),Scopus (v5 exp.),2026,/pages/publications/105054901370,excluir,nao_aplicavel_excluido_etapa1,nao
+E133,Via 1 (Bases indexadas),Scopus (v5 exp.),2026,/pages/publications/105045495383,excluir,nao_aplicavel_excluido_etapa1,nao
+E134,Via 1 (Bases indexadas),Scopus (v5 exp.),2026,/pages/publications/105044646812,excluir,nao_aplicavel_excluido_etapa1,nao
+E135,Via 1 (Bases indexadas),Scopus (v5 exp.),2026,/pages/publications/105054333728,excluir,nao_aplicavel_excluido_etapa1,nao
+E136,Via 1 (Bases indexadas),Scopus (v5 exp.),2026,/pages/publications/105029110323,excluir,nao_aplicavel_excluido_etapa1,nao
+E137,Via 1 (Bases indexadas),Scopus (v5 exp.),2026,/pages/publications/105033591198,excluir,nao_aplicavel_excluido_etapa1,nao
+E138,Via 1 (Bases indexadas),Scopus (v5 exp.); Web of Science (v5 exp.); PubMed (v5 exp.),2026,10.1177/21522715261434383,excluir,nao_aplicavel_excluido_etapa1,nao
+E139,Via 1 (Bases indexadas),Scopus (v5 exp.); Web of Science (v5 exp.),2026,10.1007/s12144-026-09067-9,excluir,nao_aplicavel_excluido_etapa1,nao
+E140,Via 1 (Bases indexadas),Scopus (v5 exp.),2026,/pages/publications/105035683861,excluir,nao_aplicavel_excluido_etapa1,nao
+E141,Via 1 (Bases indexadas),Web of Science (v5 exp.),2026,10.1177/07067437261445767,excluir,nao_aplicavel_excluido_etapa1,nao
+E142,Via 1 (Bases indexadas),Scopus (v5 exp.),2026,/pages/publications/105035863996,excluir,nao_aplicavel_excluido_etapa1,nao
+E143,Via 1 (Bases indexadas),Scopus (v5 exp.),2026,/pages/publications/105008413528,excluir,nao_aplicavel_excluido_etapa1,nao
+E144,Via 1 (Bases indexadas),Scopus (v5 exp.); Web of Science (v5 exp.); PubMed (v5 exp.),2026,10.1080/09638237.2025.2558503,excluir,nao_aplicavel_excluido_etapa1,nao
+E145,Via 1 (Bases indexadas),Scopus (v5 exp.),2026,/pages/publications/105028483623,excluir,nao_aplicavel_excluido_etapa1,nao
+E146,Via 1 (Bases indexadas),Scopus (v5 exp.),2026,/pages/publications/105054364768,excluir,nao_aplicavel_excluido_etapa1,nao
+E147,Via 1 (Bases indexadas),Scopus (v5 exp.),2026,/pages/publications/105046055764,excluir,nao_aplicavel_excluido_etapa1,nao
+E148,Via 1 (Bases indexadas),Scopus (v5 exp.),2025,/pages/publications/105006915974,excluir,nao_aplicavel_excluido_etapa1,nao
+E149,Via 1 (Bases indexadas),Scopus (v5 exp.),2025,/pages/publications/105024351205,excluir,nao_aplicavel_excluido_etapa1,nao
+E150,Via 1 (Bases indexadas),Scopus (v5 exp.),2025,/pages/publications/105012539729,excluir,nao_aplicavel_excluido_etapa1,nao
+E151,Via 1 (Bases indexadas),Web of Science (v5 exp.),2025,10.1177/10870547251318834,excluir,nao_aplicavel_excluido_etapa1,nao
+E152,Via 1 (Bases indexadas),Scopus (v5 exp.),2025,/pages/publications/105011379693,excluir,nao_aplicavel_excluido_etapa1,nao
+E153,Via 1 (Bases indexadas),Scopus (v5 exp.),2025,/pages/publications/105000104538,excluir,nao_aplicavel_excluido_etapa1,nao
+E154,Via 1 (Bases indexadas),Scopus (v5 exp.),2025,/pages/publications/85217059518,excluir,nao_aplicavel_excluido_etapa1,nao
+E155,Via 1 (Bases indexadas),IEEE Xplore (v5 exp.),2025,10.1109/iaict65714.2025.11101524,excluir,nao_aplicavel_excluido_etapa1,nao
+E156,Via 1 (Bases indexadas),Web of Science (v5 exp.),2025,10.1016/j.ssmmh.2025.100489,excluir,nao_aplicavel_excluido_etapa1,nao
+E157,Via 1 (Bases indexadas),Scopus (v5 exp.),2025,/pages/publications/105010601938,excluir,nao_aplicavel_excluido_etapa1,nao
+E158,Via 1 (Bases indexadas),Scopus (v5 exp.),2025,/pages/publications/86000440444,excluir,nao_aplicavel_excluido_etapa1,nao
+E159,Via 1 (Bases indexadas),Scopus (v5 exp.); Web of Science (v5 exp.); PubMed (v5 exp.),2025,10.1007/s00787-025-02769-8,excluir,nao_aplicavel_excluido_etapa1,nao
+E160,Via 1 (Bases indexadas),Scopus (v5 exp.),2025,/pages/publications/85209738525,excluir,nao_aplicavel_excluido_etapa1,nao
+E161,Via 1 (Bases indexadas),Scopus (v5 exp.),2025,/pages/publications/105009770002,excluir,nao_aplicavel_excluido_etapa1,nao
+E162,Via 1 (Bases indexadas),Web of Science (v5 exp.),2025,10.1016/j.ijhcs.2025.103555,excluir,nao_aplicavel_excluido_etapa1,nao
+E163,Via 1 (Bases indexadas),Scopus (v5 exp.),2024,/pages/publications/85198509121,excluir,nao_aplicavel_excluido_etapa1,nao
+E164,Via 1 (Bases indexadas),IEEE Xplore (v5 exp.),2024,10.1109/tiacomp64125.2024.00037,excluir,nao_aplicavel_excluido_etapa1,nao
+E165,Via 1 (Bases indexadas),Scopus (v5 exp.),2024,/pages/publications/85209350917,excluir,nao_aplicavel_excluido_etapa1,nao
+E166,Via 1 (Bases indexadas),Scopus (v5 exp.); Web of Science (v5 exp.),2024,10.1097/md.0000000000038102,excluir,nao_aplicavel_excluido_etapa1,nao
+E167,Via 1 (Bases indexadas),Scopus (v5 exp.),2024,/pages/publications/85176587504,excluir,nao_aplicavel_excluido_etapa1,nao
+E168,Via 1 (Bases indexadas),Scopus (v5 exp.),2024,/pages/publications/85197139580,excluir,nao_aplicavel_excluido_etapa1,nao
+E169,Via 1 (Bases indexadas),Scopus (v5 exp.); Web of Science (v5 exp.); PubMed (v5 exp.),2024,10.1186/s40359-024-01767-w,excluir,nao_aplicavel_excluido_etapa1,nao
+E170,Via 1 (Bases indexadas),Scopus (v5 exp.),2024,/pages/publications/85201831565,excluir,nao_aplicavel_excluido_etapa1,nao
+E171,Via 1 (Bases indexadas),Scopus (v5 exp.),2024,/pages/publications/85184042679,excluir,nao_aplicavel_excluido_etapa1,nao
+E172,Via 1 (Bases indexadas),Scopus (v5 exp.),2023,/pages/publications/85147521455,excluir,nao_aplicavel_excluido_etapa1,nao
+E173,Via 1 (Bases indexadas),Scopus (v5 exp.),2023,/pages/publications/85169846833,excluir,nao_aplicavel_excluido_etapa1,nao
+E174,Via 1 (Bases indexadas),Scopus (v5 exp.); Web of Science (v5 exp.); PubMed (v5 exp.),2023,10.1016/j.ridd.2022.104410,excluir,nao_aplicavel_excluido_etapa1,nao
+E175,Via 1 (Bases indexadas),Scopus (v5 exp.),2023,/pages/publications/85168689617,excluir,nao_aplicavel_excluido_etapa1,nao
+E176,Via 1 (Bases indexadas),Scopus (v5 exp.),2023,/pages/publications/85177242374,excluir,nao_aplicavel_excluido_etapa1,nao
+E177,Via 1 (Bases indexadas),Scopus (v5 exp.),2023,/pages/publications/85168362745,excluir,nao_aplicavel_excluido_etapa1,nao
+E178,Via 1 (Bases indexadas),Scopus (v5 exp.),2023,/pages/publications/85149608321,excluir,nao_aplicavel_excluido_etapa1,nao
+E179,Via 1 (Bases indexadas),Scopus (v5 exp.),2023,/pages/publications/85175002836,excluir,nao_aplicavel_excluido_etapa1,nao
+E180,Via 1 (Bases indexadas),Scopus (v5 exp.),2023,/pages/publications/85116754033,excluir,nao_aplicavel_excluido_etapa1,nao
+E181,Via 1 (Bases indexadas),Scopus (v5 exp.),2022,/pages/publications/85125563379,excluir,nao_aplicavel_excluido_etapa1,nao
+E182,Via 1 (Bases indexadas),Scopus (v5 exp.),2022,/pages/publications/85125088041,excluir,nao_aplicavel_excluido_etapa1,nao
+E183,Via 1 (Bases indexadas),Web of Science (v5 exp.),2022,10.1075/fol.21022,excluir,nao_aplicavel_excluido_etapa1,nao
+E184,Via 1 (Bases indexadas),Scopus (v5 exp.),2022,/pages/publications/85143900385,excluir,nao_aplicavel_excluido_etapa1,nao
+E185,Via 1 (Bases indexadas),Scopus (v5 exp.); Web of Science (v5 exp.); PubMed (v5 exp.),2021,10.1089/aut.2020.0083,excluir,nao_aplicavel_excluido_etapa1,nao
+E186,Via 1 (Bases indexadas),Scopus (v5 exp.),2021,/pages/publications/85114648636,excluir,nao_aplicavel_excluido_etapa1,nao
+E187,Via 1 (Bases indexadas),Scopus (v5 exp.); Web of Science (v5 exp.),2021,10.2298/vsp191004025p,excluir,nao_aplicavel_excluido_etapa1,nao
+E188,Via 1 (Bases indexadas),Scopus (v5 exp.); Web of Science (v5 exp.); PubMed (v5 exp.),2021,10.1007/s10936-021-09817-9,excluir,nao_aplicavel_excluido_etapa1,nao
+E189,Via 1 (Bases indexadas),Scopus (v5 exp.),2021,/pages/publications/85113858273,excluir,nao_aplicavel_excluido_etapa1,nao
+E190,Via 1 (Bases indexadas),Web of Science (v5 exp.),2020,10.1007/s12671-020-01464-w,excluir,nao_aplicavel_excluido_etapa1,nao
+E191,Via 1 (Bases indexadas),Scopus (v5 exp.),2020,/pages/publications/85084454558,excluir,nao_aplicavel_excluido_etapa1,nao
+E192,Via 1 (Bases indexadas),Scopus (v5 exp.),2018,/pages/publications/85021997406,excluir,nao_aplicavel_excluido_etapa1,nao
+E193,Via 1 (Bases indexadas),Scopus (v5 exp.),2018,/pages/publications/85046364864,excluir,nao_aplicavel_excluido_etapa1,nao
+E194,Via 1 (Bases indexadas),Scopus (v5 exp.); Web of Science (v5 exp.); PubMed (v5 exp.),2017,10.1002/pits.22011,excluir,nao_aplicavel_excluido_etapa1,nao
+E195,Via 1 (Bases indexadas),Scopus (v5 exp.),2017,/pages/publications/85028323870,excluir,nao_aplicavel_excluido_etapa1,nao
+E196,Via 1 (Bases indexadas),Scopus (v5 exp.),2016,/pages/publications/84984601522,excluir,nao_aplicavel_excluido_etapa1,nao
+E197,Via 1 (Bases indexadas),Web of Science (v5 exp.),2016,10.1080/13803395.2016.1167174,excluir,nao_aplicavel_excluido_etapa1,nao
+E198,Via 1 (Bases indexadas),Scopus (v5 exp.),2015,/pages/publications/84955716446,excluir,nao_aplicavel_excluido_etapa1,nao
+E199,Via 1 (Bases indexadas),Scopus (v5 exp.),2014,/pages/publications/84902127182,excluir,nao_aplicavel_excluido_etapa1,nao
+E200,Via 1 (Bases indexadas),Scopus (v5 exp.),2013,/pages/publications/84876400825,excluir,nao_aplicavel_excluido_etapa1,nao
+E201,Via 1 (Bases indexadas),Scopus (v5 exp.),2012,/pages/publications/84857129872,excluir,nao_aplicavel_excluido_etapa1,nao
+E202,Via 1 (Bases indexadas),Scopus (v5 exp.),2009,/pages/publications/72049097162,excluir,nao_aplicavel_excluido_etapa1,nao
+E203,Via 1 (Bases indexadas),Scopus (v5 exp.),2007,/pages/publications/38449089849,excluir,nao_aplicavel_excluido_etapa1,nao
+E204,Via 1 (Bases indexadas),Scopus (v5 exp.),2007,/pages/publications/34250368073,excluir,nao_aplicavel_excluido_etapa1,nao
+E205,Via 1 (Bases indexadas),Scopus (v5 exp.),2003,/pages/publications/0346144497,excluir,nao_aplicavel_excluido_etapa1,nao
