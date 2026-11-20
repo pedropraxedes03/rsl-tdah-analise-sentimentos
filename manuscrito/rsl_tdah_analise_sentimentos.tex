@@ -1,0 +1,871 @@
+﻿\documentclass[12pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\usepackage{sbc-template}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{xurl}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage[hidelinks, breaklinks]{hyperref}
+
+\sloppy
+\emergencystretch=1em
+\setlength{\extrarowheight}{1.5pt}
+
+\title{Revisão Sistemática da Literatura sobre Análise de Sentimentos\\
+e Emoções em Linguagem Natural Relacionada ao TDAH}
+
+\author{Pedro Lucas Praxedes Bonifácio Fernandes}
+
+\address{Programa de Pós-Graduação em Ciência da Computação\\
+  Universidade Estadual de Londrina (UEL) -- Londrina, PR -- Brasil
+  \email{pedro.bonifacio.fernandes@uel.br}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This paper presents a multidisciplinary Systematic Literature Review (Kitchenham and Charters; PRISMA 2020/PRISMA-S) on computational, quantitative psycholinguistic, and software-supported sentiment, opinion, and emotion analysis in natural language about Attention-Deficit/Hyperactivity Disorder (ADHD), up to 2026 without initial year limits. Nine completed searches (five with expanded affective queries), one blocked source (LILACS), Brazilian checks, and three-iteration snowballing (1,637 links) yielded 205 unique records, 41 reports sought, one not retrieved, 40 assessed, and 24 primary studies (2015--2026) across eight languages, with none in Portuguese.
+\end{abstract}
+
+\begin{resumo}
+Este artigo apresenta uma Revisão Sistemática da Literatura multidisciplinar (Kitchenham e Charters; PRISMA 2020/PRISMA-S) sobre análise computacional, psicolinguística quantitativa ou apoiada por artefato digital de sentimentos, opiniões e emoções em linguagem natural sobre o Transtorno do Déficit de Atenção e Hiperatividade (TDAH), sem limite inicial de ano (até 2026). Nove buscas concluídas (cinco com expansão afetiva), uma base bloqueada (LILACS), verificações nacionais e \emph{snowballing} em três iterações (1.637 vínculos) geraram 205 registros únicos, 41 relatórios buscados, um não recuperado, 40 avaliados e 24 estudos primários (2015--2026) em oito idiomas, sem estudos elegíveis em português.
+\end{resumo}
+
+\section{Introdução}
+
+A expressão emocional e as experiências afetivas cotidianas ocupam papel central na vivência clínica, educacional e social de pessoas com Transtorno do Déficit de Atenção e Hiperatividade (TDAH) \cite{chen2023,karalunas2024}. Paralelamente à literatura psiquiátrica que monitora flutuações de humor no cotidiano por meio de escalas numéricas repetidas \cite{poetar2026}, redes sociais, fóruns de apoio, avaliações farmacológicas e protocolos clínicos de fala ou escrita tornaram-se fontes relevantes para investigar, via linguagem natural, dificuldades executivas, estigma internalizado, adesão medicamentosa e dinâmicas afetivas longitudinais \cite{coppersmith2015,vaucheret2020,teodorescu2023,tunca2025,zhang2025plos,heryadi2026,zhang2026}.
+
+Embora revisões sistemáticas recentes tenham sintetizado a literatura clínica sobre desregulação emocional no TDAH por Avaliação Ecológica Momentânea (EMA) -- caso de Poetar e Nistor \cite{poetar2026}, que reuniram 33 estudos clínicos e cerca de 2.678 participantes -- e revisões amplas em Processamento de Linguagem Natural (PLN) abordem saúde mental de modo agregado \cite{zhang2022}, permanece escassa uma síntese dedicada especificamente à análise de sentimentos, opiniões e emoções em \emph{linguagem natural} relacionada ao TDAH. Revisões restritas a janelas temporais arbitrárias, a termos léxicos estreitos ou exclusivamente a bases tradicionais de Engenharia deixam de capturar contribuições decisivas sobre dinâmica emocional, valência, ativação e estigma em conferências de linguística computacional (ACL Anthology), Psicologia Clínica, Informática em Saúde e Interação Humano-Computador (IHC), além de omitirem o exame da produção científica nacional na biblioteca digital da Sociedade Brasileira de Computação (SOL).
+
+Este trabalho conduz uma Revisão Sistemática da Literatura (RSL) segundo as diretrizes de Kitchenham e Charters \cite{kitchenham2007}, relatada em conformidade com o PRISMA 2020 \cite{page2021} e o PRISMA-S \cite{rethlefsen2021}. O protocolo consolidado (versão final \texttt{v5}, sem limite temporal inferior, até 2026) combina nove buscas sistemáticas concluídas (cinco das quais com expansão vocabular afetiva em linguagem natural), uma tentativa documentada em base regional (LILACS/BVS), verificações auxiliares em agregadores brasileiros (BDTD e OASISBR/IBICT) e \emph{snowballing} reverso e direto em três iterações completas \cite{wohlin2014}. Como contribuição científica autônoma -- para além de fundamentar uma proposta de mestrado --, esta revisão responde ao que sínteses anteriores não cobriram \cite{zhang2022,poetar2026}: confronta quatro paradigmas de representação afetiva textual frente a escalas clínicas, separa sistematicamente a voz discursiva e as sobreposições de corpora em 24 estudos (oito idiomas), formaliza regras determinísticas de risco de viés com análise de sensibilidade e mapeia a força empírica de cada lacuna da área.
+
+\section{Fundamentação Teórica, Evidência Clínica e Literatura Brasileira}
+\label{sec:fundamentacao}
+
+\subsection{Paradigmas de Representação Afetiva}
+
+A comparação interdisciplinar exige distinguir claramente o construto afetivo medido por cada instrumento ou modelo computacional, uma vez que diferentes operacionalizações respondem a perguntas científicas distintas (Tabela~\ref{tab:paradigmas}).
+
+\begin{table}[htb]
+\centering
+\caption{Comparação conceitual dos principais paradigmas de representação afetiva.}
+\label{tab:paradigmas}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.55cm}>{\raggedright\arraybackslash}p{3.35cm}>{\raggedright\arraybackslash}p{3.35cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Paradigma} & \textbf{Estrutura operacional} & \textbf{Exemplos típicos} & \textbf{Alcance e limitação} \\
+\midrule
+Polaridade unidimensional & Classes discretas (positivo, negativo, neutro) ou escore escalar único. & VADER, TextBlob, SiEBERT, BERTweet/BETO, RoBERTa. & Resume direção global de opinião ou autoavaliação, mas colapsa intensidade e mistura emoções distintas. \\
+Emoções discretas & Categorias nominais (ex.: alegria, tristeza, raiva, confusão, alívio). & Taxonomias de Ekman, Plutchik \cite{heryadi2026} e GoEmotions (27 rótulos). & Captura estados afetivos específicos, porém depende da granularidade e do consenso entre anotadores. \\
+Afeto Positivo e Negativo clínico & Duas escalas separadas de estados positivos e negativos relatados (não ortogonais a \emph{arousal}). & PANAS e PANAS-C-SF (ex.: \cite{karalunas2024}, relatos parentais). & Alta validade psicométrica em estudos clínicos de EMA, mas não mede valência e ativação como eixos independentes. \\
+Dimensional contínuo (VA / VAD) & Eixos contínuos ortogonais: Valência (prazer--desprazer), Ativação (\emph{arousal}) e Dominância. & Modelo circumplexo de Russell, SAM \cite{imanuel2026}, NRC VAD/UED \cite{teodorescu2023,heryadi2026}. & Diferencia estados de mesma valência com distinta ativação e permite modelar dinâmica temporal. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Essa distinção evita imprecisões conceituais frequentes. Em particular, o estudo clínico de Karalunas et al.\ \cite{karalunas2024} utiliza o instrumento PANAS-C-SF preenchido por cuidadores, o qual agrupa cinco emoções positivas e cinco negativas em duas escalas de afeto positivo e negativo -- não constituindo, portanto, medição direta e independente de valência e \emph{arousal} como ocorre no instrumento \emph{Self-Assessment Manikin} (SAM) \cite{imanuel2026} ou nos léxicos NRC VAD empregados em métricas de dinâmica emocional (\emph{Utterance Emotion Dynamics} -- UED) \cite{teodorescu2023,heryadi2026}.
+
+\subsection{Relação com Revisões Clínicas de EMA e Estudos Qualitativos Brasileiros}
+
+Na Psiquiatria e na Psicologia Clínica, investigações empíricas baseadas em diários eletrônicos e EMA sobre instabilidade emocional no TDAH remontam pelo menos a 2006 -- como os registros diários de humor em díades mãe--criança \cite{whalen2006}, adultos da comunidade \cite{knouse2008}, análise de recorrência em crianças \cite{rosen2013}, labilidade reativa e endógena em adultos \cite{skirrow2014} e dinâmicas momentâneas de afeto positivo e negativo em crianças diagnosticadas pelo DSM-5 \cite{karalunas2024}. Essa vertente foi recentemente sintetizada por Poetar e Nistor \cite{poetar2026}, evidenciando que a variabilidade e a labilidade emocional constituem traços recorrentes do fenótipo do TDAH. Contudo, tais estudos empregam primordialmente escalas numéricas fechadas (Likert) e não analisam produção textual ou verbal espontânea; por essa razão, a presente revisão delimita seu corpus primário à \emph{linguagem natural} (evitando sobreposição de escopo com revisões de EMA clínico) e utiliza a literatura de EMA como fundamentação fenotípica externa.
+
+De modo complementar, em verificação exploratória na base SciELO em português, identificaram-se quatro estudos qualitativos brasileiros que analisam entrevistas, narrativas e vivências emocionais ligadas ao TDAH: narrativas de professoras sobre diagnóstico e emoções em sala de aula \cite{landskron2008}, entrevistas com adultos sobre experiências ambivalentes com metilfenidato \cite{caliman2014}, análise etnográfica de vergonha, humilhação e estigma em crianças \cite{barbarini2020} e investigação hermenêutica de relatos infantis e familiares \cite{azevedo2024}. Por consistência estrita com o critério de inclusão \texttt{CI5} (delimitado a abordagens computacionais, psicolinguísticas quantitativas ou apoiadas por artefato digital afetivo), esses quatro estudos puramente qualitativos e hermenêuticos permanecem formalmente fora do denominador sistemático principal (\texttt{CE4}/falha em \texttt{CI5}), integrando esta seção como fundamentação sociocultural brasileira: eles confirmam que a experiência emocional no TDAH é pesquisada no Brasil desde 2008, delimitam a lacuna deste mestrado especificamente ao fato de não terem sido identificados estudos \emph{computacionais} em português brasileiro nas fontes auditadas e fornecem categorias locais (estigma escolar, vergonha, ambivalência medicamentosa) para o protocolo de anotação.
+
+\section{Tema da Revisão e Questões de Pesquisa}
+
+O tema desta RSL compreende a análise empírica -- \textbf{computacional, psicolinguística quantitativa ou apoiada por artefato digital/software afetivo} -- de sentimentos, opiniões e emoções expressas em \emph{linguagem natural} (texto escrito, transcrições de fala ou relatos verbais/autobiográficos) explicitamente relacionadas ao TDAH. O escopo abrange Ciência da Computação, Linguística Computacional, Informática em Saúde, Psicologia, Psiquiatria Digital, Ciência da Informação e IHC, excluindo estudos restritos a sinais fisiológicos/audiovisuais brutos, escalas numéricas de EMA sem análise linguística e análises exclusivamente hermenêuticas ou etnográficas de entrevistas sem modelagem computacional, quantitativa ou de artefato afetivo.
+
+Cinco Questões de Pesquisa (QPs) estruturam de modo encadeado a busca, a seleção, a extração e a síntese:
+
+\begin{description}
+  \item[QP1:] Quais áreas do conhecimento, métodos computacionais ou mistos e artefatos de software têm sido empregados para analisar sentimentos, opiniões ou emoções em linguagem natural relacionada ao TDAH?
+  \item[QP2:] Quais fontes de dados, tamanhos amostrais, idiomas, vozes/objetos discursivos analisados, perfis populacionais (diagnóstico clínico vs.\ autorrelato digital) e contextos caracterizam os estudos primários?
+  \item[QP3:] Como sentimentos, opiniões e emoções são representados e operacionalizados nos estudos recuperados?
+  \item[QP4:] Como as abordagens são validadas e avaliadas quanto a comparadores, concordância e métricas, e quais dimensões de qualidade e risco de viés específico por desenho mostram-se mais críticas?
+  \item[QP5:] Quais aplicações, limitações metodológicas, questões de privacidade/ética e lacunas de pesquisa fundamentam o desenvolvimento experimental em português brasileiro?
+\end{description}
+
+\section{Estratégia de Busca e Rastreamento por Citações}
+
+\subsection{Palavras-chave e String Conceitual Expandida}
+
+A estratégia foi construída em inglês e português combinando blocos conceituais obrigatórios via operador \texttt{AND} (Tabela~\ref{tab:termos}). Para superar o viés léxico de strings restritas a ``sentiment analysis'', o protocolo \texttt{v5} expandiu o vocabulário afetivo não apenas na ACL Anthology, mas também nas quatro grandes bases internacionais -- \textbf{Scopus, Web of Science, IEEE Xplore e PubMed} -- incorporando um ramo ampliado que une termos de expressão/dinâmica emocional, valência, \emph{arousal}, polaridade e estigma (Bloco~2b) a âncoras de processamento de linguagem natural e mídias sociais (Bloco~3), preservando precisão sem perder sensibilidade. Operadores \texttt{NOT} não foram utilizados. As strings 100\% literais executadas em cada base, sem abreviações e prontas para cópia direta, constam no Apêndice~A e no arquivo suplementar \texttt{apendice\_strings\_literais\_prisma\_s.txt}, em conformidade com o item~7 do PRISMA 2020 e o PRISMA-S \cite{page2021,rethlefsen2021}.
+
+\begin{table}[htb]
+\centering
+\caption{Grupos conceituais e palavras-chave da estratégia de busca expandida (Protocolo v5).}
+\label{tab:termos}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.35cm}X}
+\toprule
+\textbf{Grupo conceitual} & \textbf{Termos em inglês e português} \\
+\midrule
+Bloco 1: TDAH & ``attention deficit hyperactivity disorder'', ``attention-deficit/hyperactivity disorder'', ``ADHD'', ``TDAH'', ``transtorno do déficit de atenção e hiperatividade'' \\
+Bloco 2a: Núcleo afetivo (todas as bases) & ``sentiment analysis'', ``sentiment classification'', ``opinion mining'', ``emotion analysis'', ``emotion detection'', ``affective computing'', ``análise de sentimentos'', ``mineração de opinião'', ``análise de emoções'' \\
+Bloco 2b: Expansão afetiva (Scopus, WoS, IEEE, PubMed) & ``public sentiment'', ``emotional expression'', ``emotion dynamics'', ``valence'', ``arousal'', ``polarity'', ``stigma'', ``expressão emocional'', ``estigma'' \\
+Bloco 3: Âncora PLN / texto (combinado com 2b) & ``natural language processing'', ``NLP'', ``text mining'', ``social media'', ``Twitter'', ``Reddit'', ``Instagram'', ``linguist*'', ``corpus'', ``tweets'', ``transformer*'', ``BERT'', ``large language model*'' \\
+ACL Anthology (regex) & \emph{affect}, \emph{affective}, \emph{sentiment*}, \emph{emotion*}, \emph{valence}, \emph{arousal}, \emph{opinion*}, \emph{polarit*}, \emph{attitude*}, \emph{stigma} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Fontes Consultadas, Cobertura Brasileira e Snowballing em Três Iterações}
+
+Foram planejadas dez fontes científicas principais -- resultando em \textbf{nove buscas sistemáticas concluídas} via Portal de Periódicos CAPES (federação CAFe/UEL) ou repositórios abertos e \textbf{uma tentativa bloqueada} na LILACS/Portal Regional da BVS (erro anti-bot HTTP~403): cinco com expansão vocabular afetiva (Scopus, Web of Science Core Collection, IEEE Xplore, PubMed/MEDLINE via NCBI E-utilities e \textbf{ACL Anthology}, cujo catálogo oficial \texttt{acl.bib.gz} soma 139.573 entradas, das quais 90.112 trazem resumo embutido e 49.461 mais antigas ou de workshops dispõem apenas de título) e quatro com o bloco afetivo nuclear (ACM Digital Library, APA PsycInfo, \textbf{SOL -- SBC OpenLib} e SciELO). Para mitigar o bloqueio da LILACS e fortalecer a cobertura nacional, executaram-se buscas auxiliares nas APIs oficiais da \textbf{BDTD} e do \textbf{OASISBR/IBICT} (usando teses e dissertações apenas para rastrear eventuais artigos derivados, mantido \texttt{CE2}), além de varreduras expandidas sobre os prefixos DOI da SOL/SBC (\texttt{10.5753}; 101 registros) e da SciELO (\texttt{10.1590}; 576 registros), reconciliadas contra a triagem sem identificar novos estudos elegíveis.
+
+Complementarmente, conduziu-se \emph{snowballing} bidirecional (\emph{backward} e \emph{forward}) \cite{wohlin2014} em \textbf{três iterações completas} via API OpenAlex com registro granular item a item em \texttt{rsl\_tdah\_snowballing\_log.csv}: a Iteração~1 percorreu as 15 sementes iniciais das bases, a Iteração~2 expandiu sobre os 7 estudos adicionados pela ACL Anthology e pelo \emph{snowballing} (\texttt{E108}, \texttt{E109}, \texttt{E113}--\texttt{E117}) e a Iteração~3 rastreou os 2 novos estudos incorporados pelas buscas expandidas (\texttt{E121} e \texttt{E122}: 83 referências e 13 citações), totalizando \textbf{1.637 vínculos de citação} (\textbf{1.522 itens únicos}) até convergência sem novas inclusões. A Tabela~\ref{tab:buscas} distingue transparentemente a fase prospectiva inicial do protocolo (\texttt{v1}--\texttt{v2}) das expansões retrospectivas documentadas (\texttt{v3}--\texttt{v5}).
+
+\begin{table}[htb]
+\centering
+\caption{Histórico versionado das buscas sistemáticas, fontes auxiliares e snowballing (v1--v5).}
+\label{tab:buscas}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.70cm}>{\raggedright\arraybackslash}p{1.45cm}>{\raggedright\arraybackslash}p{0.90cm}>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}p{1.90cm}@{}}
+\toprule
+\textbf{Fonte} & \textbf{Data} & \textbf{Vers.} & \textbf{Configuração principal} & \textbf{Cons./Bruto} \\
+\midrule
+Scopus / WoS & 30/09/26 & v1 & Piloto inicial 2015--2025 (ar/cp; EN/PT) & 57 / 87 \\
+Scopus / WoS / IEEE & 30/09--13/10 & v2 & Ampliação 2015--2026 + OpenAlex auxiliar & 169 / 191 \\
+Bases 9+ACL (v3/v4) & 17--18/11 & v3/v4 & Sem limite inicial ($\le 2026$); núcleo + ACL exp. & 171 / 192 \\
+\midrule
+Scopus & 19/11/26 & \textbf{v5} & TITLE-ABS-KEY exp.; $\le 2026$; ar/cp; EN/PT (39 filtr.) & \textbf{122} / 161 \\
+Web of Science & 19/11/26 & \textbf{v5} & TS=Topic exp.; Core Collection; EN/PT (4 rev.\ filtr.) & \textbf{59} / 63 \\
+IEEE Xplore & 17--19/11 & \textbf{v5} & All Metadata; $\le 2026$ (62 núcleo + 9 ramo exp.) & \textbf{71} / 71 \\
+ACM DL & 17/11/26 & v3--v5 & ACM Full-Text Collection; sintaxe Lucene ($\le 2026$) & \textbf{5} / 5 \\
+APA PsycInfo & 17/11/26 & v3--v5 & Peer-Reviewed Journals; $\le 2026$ (1 tese filtr.) & \textbf{7} / 8 \\
+PubMed/MEDLINE & 18--19/11 & \textbf{v5} & Title/Abstract; $\le 2026$ (12 núcleo $\cup$ 20 exp.) & \textbf{25} / 25 \\
+ACL Anthology & 18/11/26 & v4/v5 & Catálogo oficial (139.573 entradas); Bloco 2 exp. & \textbf{7} / 7 \\
+SOL (SBC) & 17--20/11 & \textbf{v5} & Pares conceituais + expansão DOI \texttt{10.5753} (101 aud.) & \textbf{0} / 0 \\
+SciELO & 17--20/11 & \textbf{v5} & String principal + expansão DOI \texttt{10.1590} (576 aud.) & \textbf{0} / 0 \\
+LILACS / BVS & 17--18/11 & v3--v5 & Tentativa bloqueada por desafio HTTP 403 & -- / -- \\
+\midrule
+Snowballing (3 it.) & 18--20/11 & \textbf{v5} & Iterações 1--3 (1.637 arestas; 1.522 itens únicos) & \textbf{7} / 1.522 \\
+BDTD / OASISBR & 20/11/26 & \textbf{v5} & Verificação auxiliar nacional IBICT (4 BDTD; 7 OASIS) & \textbf{0} / 11 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Estratégia e Condução da Seleção}
+
+\subsection{Critérios de Inclusão, Exclusão e Protocolo de Confiabilidade}
+
+Os critérios foram refinados na versão \texttt{v5} para eliminar qualquer ambiguidade de fronteira entre estudos computacionais/mistos e pesquisas exclusivamente hermenêuticas ou etnográficas:
+
+\begin{description}
+  \item[CI1:] Estudo publicado até 2026, inclusive, sem restrição quanto ao ano inicial.
+  \item[CI2:] Artigo completo em inglês ou português (independentemente do idioma do corpus analisado).
+  \item[CI3:] Artigo de periódico ou trabalho completo de conferência/workshop revisado por pares.
+  \item[CI4:] O TDAH constitui foco explícito da população, comunidade, corpus ou subgrupo com resultados afetivos separáveis.
+  \item[CI5:] O estudo realiza análise empírica \textbf{computacional, psicolinguística quantitativa ou apoiada por artefato digital/software afetivo} de sentimentos, opiniões ou emoções expressas em \emph{linguagem natural} (texto escrito, fala transcrita ou relatos verbais/autobiográficos) sobre TDAH, respondendo ao menos uma QP.
+\end{description}
+
+Foram excluídos registros enquadrados em: \textbf{CE1} (duplicata entre bases); \textbf{CE2} (editorial, resumo curto, pôster/demo, magazine, dissertação/tese ou revisão secundária); \textbf{CE3} (sinais fisiológicos/audiovisuais brutos -- EEG, fMRI, vídeo facial, áudio acústico isolado -- ou escalas numéricas de EMA/questionários fechados sem análise de linguagem natural); \textbf{CE4} (estudo sobre TDAH sem análise computacional, quantitativa ou de artefato afetivo pertinente sobre sentimentos, opiniões ou emoções -- enquadrando também entrevistas puramente hermenêuticas/qualitativas sem modelagem computacional ou artefato digital); \textbf{CE5} (saúde mental agregada sem resultado afetivo separável para TDAH); \textbf{CE6} (ausência de relação explícita com TDAH); \textbf{CE7} (proposta sem avaliação empírica); e \textbf{CE8} (versão preliminar substituída por publicação ampliada do mesmo grupo). A indisponibilidade de texto integral é registrada em categoria própria do PRISMA 2020 (\emph{relatórios não recuperados}), sem ser confundida com exclusão por conteúdo.
+
+Para auditoria independente pré-consenso (pendente de execução por segundo avaliador, sem atribuição de valores estimados ao $\kappa$), disponibilizam-se quatro instrumentos cegos no pacote: \texttt{rsl\_tdah\_amostra\_kappa.csv} (Etapa~1: $n = 51$ de 205), \texttt{rsl\_tdah\_auditoria\_etapa2\_extracao.csv} (amostra rápida da Etapa~2: $n = 10$), \texttt{rsl\_tdah\_auditoria\_40\_textos\_completos.csv} (duplicação integral dos 40 textos completos) e \texttt{rsl\_tdah\_auditoria\_24\_extracao\_vies.csv} (conferência da extração e dos julgamentos \texttt{D1}--\texttt{D5}), processados por \texttt{calcular\_kappa\_orientador.py} com intervalos de confiança de 95\% para $P_o$ e $\kappa$.
+
+\subsection{Fluxo Consolidado de Seleção e Demonstração de Unicidade (PRISMA 2020)}
+
+Na Via~1 (nove buscas sistemáticas concluídas no protocolo \texttt{v5}), recuperaram-se \textbf{340 registros brutos} (161 na Scopus, 63 na Web of Science, 71 na IEEE Xplore, 5 na ACM DL, 8 na APA PsycInfo, 25 no PubMed, 7 na ACL Anthology, 0 na SOL e 0 na SciELO). Os filtros automáticos das interfaces removeram \textbf{44 registros} (39 na Scopus por ano~2027/tipo/idioma, 4 revisões na Web of Science e 1 dissertação na APA PsycInfo), resultando em \textbf{296 registros consolidados} pré-deduplicação. A remoção de \textbf{98 duplicatas internas} por DOI e título normalizado (\texttt{CE1}) deixou \textbf{198 registros únicos} na Via~1 (\texttt{rsl\_tdah\_proveniencia\_unificada.csv}). Para transparência aritmética absoluta na reconciliação entre vias, destaca-se que \texttt{E108} \cite{batistetti2026} (localizado por \emph{snowballing} em \texttt{v3}) e \texttt{E114} \cite{teodorescu2023} (ACL Anthology em \texttt{v4}) foram diretamente capturados pelas buscas expandidas \texttt{v5} (Scopus, WoS e PubMed): ambos constam \textbf{uma única vez}, exclusivamente entre os \textbf{198 únicos da Via~1} (sendo as duas ocorrências excedentes de \texttt{E108} computadas nas 98 duplicatas \texttt{CE1} da Via~1: $296 - 98 = 198$). Assim, a Via~2 (\emph{snowballing} em três iterações) reúne estritamente os \textbf{7 candidatos exclusivos não recuperados pelas buscas nas bases} (\texttt{E109}--\texttt{E113}, \texttt{E126} e \texttt{E127}), perfazendo $198 + 7 = \mathbf{205}$ \textbf{registros únicos} (\texttt{E001}--\texttt{E205}).
+
+Na Etapa~1 (título e resumo), \textbf{164 registros} foram excluídos (161 da Via~1 e 3 da Via~2: \texttt{E110}--\texttt{E112}), encaminhando \textbf{41 relatórios} para busca de texto integral (37 da Via~1 e 4 da Via~2). Conforme o PRISMA 2020, \textbf{1 relatório não foi recuperado em texto integral}: \texttt{E046} (Lwin et al.\ \cite{lwin2026}, capítulo em \emph{Springer LNNS}, vol.~1839, pp.~82--91), cujas tentativas documentadas em 19--20/11/2026 abrangeram sessão institucional CAPES/UEL SpringerLink (volume sem assinatura CAPES; compra individual US\$~29,95) e busca em repositórios abertos via Crossref/OpenAlex (\texttt{oa\_status=closed}, sem versão de autor ou contato público nos metadados), mantendo-se não avaliado sem exclusão por conteúdo. Os \textbf{40 relatórios recuperados em texto integral} (36 da Via~1 e 4 da Via~2) foram avaliados na elegibilidade, resultando em \textbf{16 exclusões} com justificativa individual (14 da Via~1 e 2 da Via~2):
+\texttt{CE2} (1: \texttt{E026} \cite{jian2025}, pôster no EDM~2025);
+\texttt{CE3} (2: \texttt{E029} \cite{karalunas2024}, escala numérica parental PANAS-C-SF em EMA; e \texttt{E118}, raiva inferida de sinal acústico via HuBERT);
+\texttt{CE4} (7: \texttt{E034}, facetas de engajamento humano--máquina; \texttt{E120}, classificação de subreddits sem medida afetiva; \texttt{E123}, análise de sentimento aplicada apenas a 9.215 letras de músicas do Spotify e não a textos de pessoas com TDAH; \texttt{E124} e \texttt{E125}, detecção de transtornos mentais sem modelagem afetiva dedicada ou separável para TDAH; \texttt{E126}, classificação de sintomas DSM-5 e estratégias de enfrentamento em mulheres sem análise de polaridade ou emoções expressas; e \texttt{E127}, tipos e popularidade de medicamentos sem modelagem de valência);
+\texttt{CE5} (5: \texttt{E007}, \texttt{E022}, \texttt{E023}, \texttt{E033} e \texttt{E048}, saúde mental agregada sem resultado afetivo separável para TDAH); e
+\texttt{CE8} (1: \texttt{E119}, versão preliminar no SMHD substituída por \texttt{E115}).
+
+A auditoria individual dos 24 incluídos (com ponteiros de páginas/tabelas em \texttt{rsl\_tdah\_extracao.csv}) confirmou aderência integral a \texttt{CI4}--\texttt{CI5}, inclusive nos casos de fronteira: \texttt{E109} \cite{stefanidi2025} avalia um artefato digital afetivo (\emph{REMEMO}, com autorregistro estruturado de emojis, relatos e escalas quantitativas UEQ/MDI) e \texttt{E116} \cite{cafiero2024} combina estilometria supervisionada (SVC) com teste estatístico quantitativo ($\chi^2$) de escores afetivos pós-recordação em 198 memórias escritas, além das duas adições abertas da expansão \texttt{v5} (\texttt{E121} \cite{heryadi2026} e \texttt{E122} \cite{zhang2025plos}). A síntese final consolida \textbf{24 estudos primários} -- 22 recuperados via buscas nas bases e 2 exclusivamente via citações (\texttt{E109} e \texttt{E113}) (Tabela~\ref{tab:fluxo-selecao} e Figura~\ref{fig:fluxo-prisma}).
+
+\begin{table}[htb]
+\centering
+\caption{Fluxo consolidado em duas vias (PRISMA 2020, Protocolo v5): 9 buscas e snowballing.}
+\label{tab:fluxo-selecao}
+\footnotesize
+\begin{tabularx}{\textwidth}{Xr}
+\toprule
+\textbf{Etapa do processo de seleção} & \textbf{Registros} \\
+\midrule
+Via 1 -- Registros brutos nas 9 buscas concluídas (161 Scopus + 63 WoS + 71 IEEE + 5 ACM + 8 PsycInfo + 25 PubMed + 7 ACL + 0 SOL + 0 SciELO) & 340 \\
+Removidos por filtros automáticos nas bases (39 Scopus + 4 revisões WoS + 1 dissertação PsycInfo) & 44 \\
+Consolidados pré-deduplicação $\rightarrow$ Duplicatas internas (\texttt{CE1}) $\rightarrow$ Únicos da Via~1 (inclui \texttt{E108}) & 296 $\rightarrow$ 98 $\rightarrow$ 198 \\
+Via 2 -- \emph{Snowballing} em 3 iterações (1.637 vínculos; 1.522 únicos) $\rightarrow$ Exclusivos não recuperados pelas buscas (\texttt{E109}--\texttt{E113}, \texttt{E126}, \texttt{E127}) & 1.522 $\rightarrow$ 7 \\
+\midrule
+Total de registros únicos triados na Etapa~1 ($198 + 7$; \texttt{E001}--\texttt{E205}) & 205 \\
+Excluídos na leitura de título e resumo (161 da Via~1 + 3 da Via~2) & 164 \\
+Relatórios buscados para recuperação em texto integral (37 Via~1 + 4 Via~2) & 41 \\
+Relatórios não recuperados em texto integral (\texttt{E046} \cite{lwin2026}, LNNS~1839 sem assinatura CAPES/UEL) & 1 \\
+Relatórios avaliados integralmente na elegibilidade (36 Via~1 + 4 Via~2) & 40 \\
+Excluídos na elegibilidade (\texttt{CE2}: 1; \texttt{CE3}: 2; \texttt{CE4}: 7; \texttt{CE5}: 5; \texttt{CE8}: 1) & 16 \\
+\textbf{Estudos primários incluídos na síntese final (22 Via~1 + 2 exclusivos Via~2: \texttt{E109}, \texttt{E113})} & \textbf{24} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htb]
+\centering
+\footnotesize
+\setlength{\fboxsep}{5pt}
+\begin{tabular}{@{}p{0.48\linewidth}@{\hspace{0.03\linewidth}}p{0.48\linewidth}@{}}
+\fbox{\parbox{\dimexpr\linewidth-12pt\relax}{\centering\textbf{Via 1 -- 9 Buscas Concluídas (5 exp., $\le 2026$):}\\340 brutos $\rightarrow$ 44 remov.\ filtros $\rightarrow$ 296 cons.\\(LILACS bloqueada; BDTD/OASISBR aux.: 0)\\98 duplicatas (\texttt{CE1}) $\rightarrow$ \textbf{198 únicos} (incl.\ \texttt{E108})}}
+&
+\fbox{\parbox{\dimexpr\linewidth-12pt\relax}{\centering\textbf{Via 2 -- Snowballing (3 it., Wohlin 2014):}\\1.637 vínculos de citação (1.522 itens únicos)\\Log granular: \texttt{rsl\_tdah\_snowballing\_log.csv}\\Não recuperados nas buscas $\rightarrow$ \textbf{7 exclusivos}}}
+\end{tabular}\\[0.25em]
+$\downarrow$\\[0.2em]
+\fbox{\parbox{0.90\linewidth}{\centering\textbf{Triagem unificada (título/resumo):} 205 registros únicos avaliados $\rightarrow$ 164 excluídos}}\\[0.25em]
+$\downarrow$\\[0.2em]
+\fbox{\parbox{0.90\linewidth}{\centering\textbf{Recuperação:} 41 relatórios buscados $\rightarrow$ \textbf{1 não recuperado} (\texttt{E046} \cite{lwin2026}, LNNS~1839 sem assinatura CAPES/UEL)}}\\[0.25em]
+$\downarrow$\\[0.2em]
+\fbox{\parbox{0.90\linewidth}{\centering\textbf{Elegibilidade (texto integral):} 40 avaliados $\rightarrow$ 16 excluídos (\texttt{E007, E022, E023, E026, E029, E033, E034, E048, E118--E120, E123--E127})}}\\[0.25em]
+$\downarrow$\\[0.2em]
+\fbox{\parbox{0.90\linewidth}{\centering\textbf{Inclusão final:} \textbf{24 estudos primários} (22 via bases/ACL + 2 exclusivos via citações: \texttt{E109, E113})}}
+\caption{Diagrama PRISMA 2020 (Protocolo v5) com unicidade de vias, recuperação e 3 iterações de citações.}
+\label{fig:fluxo-prisma}
+\end{figure}
+\FloatBarrier
+
+\section{Extração, Regras de Risco de Viés e Artefatos Verificáveis}
+
+A extração padronizada em 26 campos (\texttt{rsl\_tdah\_extracao.csv}) cobriu metadados verificados, população, idioma, \textbf{voz/objeto discursivo}, \textbf{proveniência e sobreposição de corpora}, método afetivo, validação, \textbf{ponteiros exatos de páginas/tabelas} (separando métricas globais de resultados específicos de TDAH), ética e abertura. Empregaram-se dois instrumentos próprios e explicitamente distintos (sem descrevê-los como aplicação formal do MMAT \cite{hong2018}):
+(1) a \textbf{rubrica própria de completude de relato} (\texttt{Q1}--\texttt{Q6}, pontuada em 1,0, 0,5 ou 0,0 na Tabela~\ref{tab:qualidade}); e
+(2) a \textbf{matriz própria individualizada de risco de viés} (\texttt{D1}--\texttt{D5}, Tabela~\ref{tab:vies-individual} e \texttt{avaliacao\_risco\_de\_vies.csv}).
+
+Para plena reprodutibilidade externa, definiram-se âncoras operacionais prévias para Baixo (\texttt{B}), Moderado (\texttt{M}), Alto (\texttt{A}) e Não aplicável (\texttt{NA}): \textbf{D1} (seleção/voz: \texttt{B} = DSM-5, recrutamento clínico ou filtro humano de voz com $\kappa \ge 0{,}70$; \texttt{M} = autorrelato ou discurso público delimitado; \texttt{A} = inferência sobre corpus sem filtro de voz ou classes indefinidas); \textbf{D2} (medida afetiva: \texttt{B} = múltiplos anotadores no corpus com $\kappa/\alpha \ge 0{,}60$ ou relato próprio clínico; \texttt{M} = modelo/léxico consolidado sem recalibração local; \texttt{A} = API comercial em fala pediátrica, léxico simples isolado sem validação ou rótulos não auditados); \textbf{D3} (vazamento por autor: \texttt{NA} sem treino supervisionado; \texttt{B} = partição disjunta por usuário; \texttt{M} = agrupamento por autor não relatado; \texttt{A} = split em posts multi-autor com desbalanceamento/circularidade); \textbf{D4} (comparadores/confundimento: \texttt{B} = controles/baselines com inferência adequada; \texttt{M} = ausência de controle típico/saudável, poder reduzido ou confundimento modelo$\times$idioma; \texttt{A} = inconsistências aritméticas ou ausência de validação); e \textbf{D5} (escopo externo/reprodutibilidade: \texttt{B} = multi-plataforma/país com recursos abertos; \texttt{M} = plataforma/coorte única ou restrição ética sem falha interna; \texttt{A} = coleta/volume irreprodutíveis). Ausência de relato sem falha demonstrada recebe \texttt{M} (listada em \texttt{dominios\_relato\_insuficiente}), nunca \texttt{A} automático. O \textbf{risco global} segue regra determinística verificada por código (\texttt{gerar\_resultados.py}) sobre o conjunto $\mathcal{A}$ de domínios aplicáveis ($\neq \texttt{NA}$): \textbf{Alto} se $\mathrm{cont}(\texttt{A}) \ge 2$; \textbf{Baixo} se $\mathrm{cont}(\texttt{A}) = 0$, $\texttt{D4} = \texttt{B}$ e $\mathrm{cont}(\texttt{B})/|\mathcal{A}| \ge 0{,}50$; e \textbf{Moderado} nos demais casos. O pacote congelado inclui \texttt{README.md}, \texttt{LICENSE}, \texttt{requirements.txt} e \texttt{checklist\_prisma\_2020\_prisma\_s.md}.
+
+\section{Síntese Integrada dos Resultados}
+
+Os 24 estudos primários distribuem-se entre 2015 e 2026: 1 em 2015 (4,2\%), 1 em 2017 (4,2\%), 2 em 2020 (8,3\%), 6 em 2023 (25,0\%), 2 em 2024 (8,3\%), 6 em 2025 (25,0\%) e 6 em 2026 (25,0\%). Assim, \textbf{20 dos 24 estudos (83,3\%) concentram-se entre 2023 e 2026}, confirmando aceleração expressiva da área (Figura~\ref{fig:panorama-quantitativo} e Tabela~\ref{tab:primarios}). O estudo mais antigo recuperado na estratégia de linguagem natural permanece Coppersmith et al.\ \cite{coppersmith2015}, publicado em 2015.
+
+\begin{figure}[htb]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{0.46\textwidth}@{\hspace{0.05\textwidth}}p{0.48\textwidth}@{}}
+\textbf{(a) Evolução temporal (2015--2026)} & \textbf{(b) Áreas disciplinares e idiomas} \\[4pt]
+\begin{tabular}{@{}l@{\hspace{6pt}}l@{\hspace{5pt}}r@{}}
+$\le$2014 & \rule{0cm}{6pt} & 0 \\
+2015 & \textcolor{black!75}{\rule{0.44cm}{6pt}} & 1 \\
+2016 & \rule{0cm}{6pt} & 0 \\
+2017 & \textcolor{black!75}{\rule{0.44cm}{6pt}} & 1 \\
+2018--19 & \rule{0cm}{6pt} & 0 \\
+2020 & \textcolor{black!75}{\rule{0.88cm}{6pt}} & 2 \\
+2021--22 & \rule{0cm}{6pt} & 0 \\
+2023 & \textcolor{black!85}{\rule{2.64cm}{6pt}} & 6 \\
+2024 & \textcolor{black!75}{\rule{0.88cm}{6pt}} & 2 \\
+2025 & \textcolor{black!85}{\rule{2.64cm}{6pt}} & 6 \\
+2026 & \textcolor{black!85}{\rule{2.64cm}{6pt}} & 6 \\
+\end{tabular}
+&
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.35cm}@{\hspace{5pt}}l@{\hspace{5pt}}r@{}}
+Computação, PLN e IA & \textcolor{black!85}{\rule{2.25cm}{6pt}} & 13 \\
+Inform.\ Saúde / Psiq.\ Dig. & \textcolor{black!70}{\rule{1.04cm}{6pt}} & 6 \\
+IHC e Ciência da Info. & \textcolor{black!55}{\rule{0.52cm}{6pt}} & 3 \\
+Psicologia Clínica / Exp. & \textcolor{black!45}{\rule{0.35cm}{6pt}} & 2 \\[10pt]
+\multicolumn{3}{@{}l}{\textbf{Idiomas nos corpora ($n=24$; 8 línguas):}} \\
+\multicolumn{3}{@{}l}{EN: 17 \;|\; EN+ES: 1 \;|\; ES: 1 \;|\; FR: 1} \\
+\multicolumn{3}{@{}l}{AR: 1 \;|\; DE+EL: 1 \;|\; KO: 1 \;|\; ID: 1} \\
+\multicolumn{3}{@{}l}{\textbf{Português (PLN/comp.): 0 (0,0\%)}} \\
+\end{tabular}
+\end{tabular}
+\caption{Distribuição temporal, áreas do conhecimento e idiomas dos 24 estudos primários.}
+\label{fig:panorama-quantitativo}
+\end{figure}
+
+{\footnotesize
+\setlength{\tabcolsep}{2.8pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.55cm}>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}p{1.85cm}>{\raggedright\arraybackslash}p{2.15cm}>{\raggedright\arraybackslash}p{3.20cm}>{\raggedleft\arraybackslash}p{0.65cm}@{}}
+\caption{Síntese comparativa dos 24 estudos primários incluídos (Protocolo v5).}\label{tab:primarios}\\
+\toprule
+\textbf{ID / Estudo} & \textbf{Área} & \textbf{Fonte (Idioma)} & \textbf{Representação} & \textbf{Abordagem principal} & \textbf{Qual.} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID / Estudo} & \textbf{Área} & \textbf{Fonte (Idioma)} & \textbf{Representação} & \textbf{Abordagem principal} & \textbf{Qual.} \\
+\midrule
+\endhead
+\texttt{E004} \cite{chen2023} & Saúde Digital & Twitter (EN) & 27 emoções & DistilBERT (GoEmotions) + Top2Vec & 5,5 \\
+\texttt{E010}\newline \cite{vaucheret2020} & Psicol.\ Clín. & Fala DSM-5 (ES) & Polaridade escalar & Google Cloud NL API + testes neuropsic. & 5,5 \\
+\texttt{E013} \cite{yang2023} & Saúde Digital & Reddit (EN) & 21 categorias & Léxico emocional curado + ANOVA/cosseno & 5,5 \\
+\texttt{E014} \cite{low2020} & Saúde Digital & Reddit (EN) & Valência e léxicos & LIWC, TF-IDF, LDA, SGD, SVM, ensembles & 5,5 \\
+\texttt{E015} \cite{tunca2025} & Psicologia & Reddit (EN) & Polaridade / tópico & VADER + BERTopic + codificação humana & 6,0 \\
+\texttt{E016}\newline \cite{cavalcanti2017} & Computação & Drugs.com (EN) & Aspectos (ABSA) & Parsing de dependências, MetaMap, NegEx, RF & 5,0 \\
+\texttt{E018} \cite{lomotey2025} & Computação & Reddit (EN) & Polaridade / tema & LDA, NMF, BERTopic, VADER, TextBlob, SiEBERT & 5,5 \\
+\texttt{E019} \cite{do2023} & Psiq.\ Digital & X/blogs (KO) & Polaridade lexical & Mineração morfológica, coocorrência e léxico & 6,0 \\
+\texttt{E025} \cite{patel2025} & Computação & Reddit (EN) & Polaridade / tópico & TextBlob, VADER, LDA, SVM/GNB, BERT+NN & 4,0 \\
+\texttt{E028}\newline \cite{ram2025} & Computação & Reddit (EN) & Polaridade + risco & DistilBERT, BERTopic, Reg.\ Logística, SHAP & 5,0 \\
+\texttt{E030}\newline \cite{sutranggono2024} & Computação & Reddit (EN) & Polaridade / aspecto & Embeddings BERT + BiGRU + NMF semântico & 5,0 \\
+\texttt{E044} \cite{kumar2026} & IHC / Info. & Reddit (EN) & Polaridade temp. & TextBlob, léxicos de privacidade, Wilcoxon & 5,5 \\
+\texttt{E058} \cite{kalantari2023} & Computação & Reddit (EN) & Polaridade / tópico & NMF + VADER + Mann-Whitney/Wilcoxon & 5,0 \\
+\texttt{E065} \cite{imanuel2026} & Computação & FB/X (ID) & Valência / \emph{arousal} & XLM-RoBERTa Large + SAM + SHAP & 5,5 \\
+\texttt{E099} \cite{zhang2026} & IHC / Misto & Instagram (EN) & 16 cód.\ + 7 emoç. & Codif.\ qualitativa + clínica + DistilRoBERTa & 6,0 \\
+\texttt{E108}\newline \cite{batistetti2026} & Infodemiol. & X/Twitter (EN/ES) & Valência e opinião & BERTweet (EN) + BETO (ES) longitudinal & 5,0 \\
+\texttt{E109}\newline \cite{stefanidi2025} & IHC / Campo & REMEMO (DE/EL) & Emojis + reflexão & Estudo de campo (4--6 sem.) + MaxQDA/UEQ & 5,5 \\
+\texttt{E113}\newline \cite{coppersmith2015} & PLN / CLPsych & Twitter (EN) & Léxico LIWC & LIWC afetivo + LM de n-gramas de caracteres & 5,0 \\
+\texttt{E114}\newline \cite{teodorescu2023} & PLN / EMNLP & Twitter (EN) & VAD + dinâmica & NRC VAD + métricas UED (variab./subida/rec.) & 6,0 \\
+\texttt{E115} \cite{zanwar2023} & PLN / ACL & Reddit SMHD (EN) & Emoções fundidas & RoBERTa + BiLSTM (\emph{task fusion} GoEmotions) & 5,5 \\
+\texttt{E116} \cite{cafiero2024} & PLN / Clín. & Memórias DSM-5 (FR) & Afeto autorrelat. & Estilometria SVC + sentimento pós-recordação & 5,5 \\
+\texttt{E117}\newline \cite{alqahtani2026} & PLN / SMM4H & X/Twitter (AR) & Dor relac. / estigma & GPT-4.1 (\emph{disclosure}) + log-odds + NMF & 6,0 \\
+\texttt{E121}\newline \cite{heryadi2026} & PLN / IA & Twitter (EN) & VAD + 8 Plutchik & 3 léxicos NRC + 109 UED + LR/LGBM vs.\ BiGRU / TimesFM & 5,5 \\
+\texttt{E122}\newline \cite{zhang2025plos} & Saúde / Com. & Reddit (EN) & Autoimagem / estigma & RoBERTa (7 construtos) + moderação estatística & 6,0 \\
+\bottomrule
+\end{longtable}
+}
+
+\subsection{QP1 -- Áreas do Conhecimento, Métodos e Artefatos}
+
+A síntese distribui-se em quatro domínios complementares (Tabela~\ref{tab:areas-comparacao}): \textbf{Computação, PLN e IA} (13 estudos; 54,2\%), \textbf{Informática em Saúde, Comunicação e Psiquiatria Digital} (6 estudos; 25,0\%), \textbf{IHC e Ciência da Informação} (3 estudos; 12,5\%) e \textbf{Psicologia Clínica e Experimental} (2 estudos; 8,3\%). No plano algorítmico, modelos baseados em \emph{transformers} consolidaram-se em 11 estudos (\texttt{E004}, \texttt{E015}, \texttt{E018}, \texttt{E025}, \texttt{E028}, \texttt{E030}, \texttt{E065}, \texttt{E099}, \texttt{E108}, \texttt{E115}, \texttt{E122}), enquanto \texttt{E121} \cite{heryadi2026} avaliou ainda um modelo fundacional de séries temporais (\emph{TimesFM zero-shot}) e redes recorrentes profundas (BiRNN2/BiLSTM2/BiGRU2) frente a classificadores tabulares sobre métricas UED, e \texttt{E117} \cite{alqahtani2026} incorporou explicitamente um LLM instrucional (GPT-4.1) validado por anotadores humanos na filtragem de autorrevelação em árabe. Paralelamente, métodos léxicos ou baseados em regras/APIs permanecem presentes em 13 estudos (\texttt{E010}, \texttt{E013}--\texttt{E015}, \texttt{E018}, \texttt{E019}, \texttt{E025}, \texttt{E028}, \texttt{E044}, \texttt{E058}, \texttt{E113}, \texttt{E114}, \texttt{E121}), destacando-se a fusão de três léxicos NRC (44.720 termos normalizados em $[0,1]$) para séries temporais emocionais em \texttt{E121}. A modelagem de tópicos (LDA, NMF, Top2Vec ou BERTopic) acompanha a análise afetiva em 9 pipelines. Quanto aos artefatos interativos, três trabalhos materializam sistemas implantados: NeuroPulse (\texttt{E028}), a plataforma de triagem valência--\emph{arousal} (\texttt{E065}) em Streamlit com SHAP e o aplicativo móvel multi-ator \emph{REMEMO} (\texttt{E109}), além de bibliotecas abertas como \emph{EmotionArcs} (\texttt{E114}).
+
+\begin{table}[htb]
+\centering
+\caption{Comparação interdisciplinar das abordagens nos 24 estudos primários.}
+\label{tab:areas-comparacao}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.55cm}>{\raggedright\arraybackslash}p{2.70cm}>{\raggedright\arraybackslash}p{3.65cm}X}
+\toprule
+\textbf{Domínio} & \textbf{Dados típicos} & \textbf{Métodos predominantes} & \textbf{Força vs.\ Limitação recorrente} \\
+\midrule
+Computação, PLN e IA ($n=13$) & Redes sociais, reviews e memórias clínicas ($198$ a $8,2\times 10^6$ textos) & Transformers, BiGRU, SVC, GPT-4.1, NRC VAD/UED (\texttt{E114}, \texttt{E121}), TimesFM, SHAP & Escalabilidade, dinâmica temporal (109 features UED) e regressão VA (\texttt{E065}); predomínio de autorrelato (\texttt{E116} é exceção DSM-5). \\
+Inform.\ Saúde / Com.\ / Psiq.\ Dig.\ ($n=6$) & Coortes longitudinais no X e Reddit ($10^5$ a $4,3\times 10^7$ posts) & DistilBERT, RoBERTa (\texttt{E122}), BERTweet, BETO, LIWC, léxicos, moderação & Janelas extensas (15 anos em \texttt{E108}; 452k posts em \texttt{E122}) e contraste diagnóstico; viés de autosseleção on-line. \\
+IHC e Ciência da Info.\ ($n=3$) & Instagram, Reddit e famílias em campo & Métodos mistos: MaxQDA, design participativo, consulta clínica + RoBERTa & Profundidade ecológica sobre humor, estigma e privacidade familiar (\texttt{E044}, \texttt{E099}, \texttt{E109}). \\
+Psicologia Clínica/Exp.\ ($n=2$) & Pacientes DSM-5 ($N=37$) e Reddit ($2,3\times 10^5$) & WISC-V/ToM + NL API (\texttt{E010}); VADER + BERTopic + codificação (\texttt{E015}) & Rigor diagnóstico em \texttt{E010} e concordância qualitativa em \texttt{E015}; amostras clínicas pequenas. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{QP2 -- Dados, Idiomas, Populações e Voz Discursiva Analisada}
+
+Plataformas digitais respondem por 21 dos 24 estudos (87,5\%), lideradas pelo Reddit em 11 trabalhos (45,8\%: \texttt{E013}--\texttt{E015}, \texttt{E018}, \texttt{E025}, \texttt{E028}, \texttt{E030}, \texttt{E044}, \texttt{E058}, \texttt{E115}, \texttt{E122}) e pelo X/Twitter como fonte principal ou conjunta em 8 investigações (33,3\%: \texttt{E004}, \texttt{E019}, \texttt{E065}, \texttt{E108}, \texttt{E113}, \texttt{E114}, \texttt{E117}, \texttt{E121}), além do Instagram (\texttt{E099}) e do \emph{Drugs.com} (\texttt{E016}). Apenas 3 estudos (12,5\%) realizam coleta primária junto a participantes com diagnóstico clínico confirmado ou famílias em campo: respostas verbais em clínica DSM-5 na Argentina (\texttt{E010}), 198 memórias autobiográficas escritas por 66 adolescentes com diagnóstico DSM-5 confirmado por ACE na Suíça (\texttt{E116} \cite{cafiero2024}) e uso em campo do \emph{REMEMO} na Alemanha e Grécia (\texttt{E109}). Um avanço empírico notável surge em \texttt{E122} \cite{zhang2025plos}, que analisa 452.026 posts de 19.738 usuários únicos no \emph{r/ADHD} (2009--2023) separando explicitamente usuários autodiagnosticados de usuários que relatam diagnóstico clínico formal.
+
+Os 24 corpora cobrem \textbf{oito idiomas}: inglês isolado (17 estudos), inglês e espanhol (\texttt{E108}: 97.084 posts de TDAH em inglês e 18.223 em espanhol), espanhol clínico (\texttt{E010}), francês clínico (\texttt{E116}), árabe (\texttt{E117}), alemão e grego (\texttt{E109}), coreano (\texttt{E019}) e indonésio (\texttt{E065}). \textbf{Não foram identificados estudos computacionais elegíveis de análise afetiva em corpora em português nas fontes e estratégias auditadas até 20 de novembro de 2026} -- destacando-se que \texttt{E016} \cite{cavalcanti2017}, embora de autoria brasileira (UFPE), analisa avaliações em inglês. Quanto à \textbf{dependência entre corpora} (\texttt{proveniencia\_corpus\_sobreposicao} em \texttt{rsl\_tdah\_extracao.csv}), a síntese evita inflar conclusões sobre bases compartilhadas: \texttt{E114} (3.866 usuários) e \texttt{E121} (8.095 usuários) derivam ambos do mesmo repositório \emph{Twitter-STMHD} (Zenodo~5854911), não constituindo duas populações independentes; analogamente, oito estudos sobre \emph{r/ADHD} (\texttt{E013}--\texttt{E015}, \texttt{E018}, \texttt{E025}, \texttt{E044}, \texttt{E058}, \texttt{E122}) apresentam sobreposição parcial de plataforma e janelas temporais (especialmente 2018--2023 dentro do recorte 2009--2023 de \texttt{E122}), ao passo que \texttt{E065} (indonésio), \texttt{E019} (coreano), \texttt{E117} (árabe), \texttt{E099} (Instagram), \texttt{E016} (\emph{Drugs.com}) e as três coortes clínicas/campo (\texttt{E010}, \texttt{E109}, \texttt{E116}) são amostras efetivamente independentes.
+
+Atendendo à necessidade metodológica de distinguir \emph{quem fala} de \emph{sobre o que se fala}, a Tabela~\ref{tab:voz-objeto} separa os 24 estudos segundo a \textbf{voz e o objeto discursivo efetivamente analisados}. Embora dois terços do corpus (16 estudos; 66,7\%) foquem relatos em primeira pessoa ou comunidades de pares, apenas \texttt{E117} aplica filtragem explícita de autorrevelação pessoal validada por humanos e apenas \texttt{E122} modela diretamente a fronteira entre autodiagnóstico e diagnóstico clínico. Por outro lado, quatro estudos computacionais (16,7\%: \texttt{E025}, \texttt{E028}, \texttt{E030}, \texttt{E065}) tratam corpora públicos ou subreddits como blocos homogêneos sem filtrar ruído de terceiros, opiniões externas ou menções informativas -- o que mistura fenômenos distintos (sofrimento subjetivo vs.\ discurso público sobre o transtorno).
+
+\begin{table}[htb]
+\centering
+\caption{Classificação dos 24 estudos primários quanto à voz e ao objeto discursivo analisado.}
+\label{tab:voz-objeto}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.25cm}>{\centering\arraybackslash}p{1.25cm}>{\raggedright\arraybackslash}p{3.80cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Voz / objeto discursivo} & \textbf{$n$ (\%)} & \textbf{Estudos} & \textbf{Implicação metodológica principal} \\
+\midrule
+1ª pessoa (relatos próprios / comunidade TDAH) & 16 (66,7\%) & \texttt{E004, E010, E013--E016, E018, E044, E058, E113--E117, E121, E122} & Aproxima-se da expressão afetiva vivida; apenas \texttt{E010}/\texttt{E116} têm DSM-5, \texttt{E117} filtra \emph{disclosure} e \texttt{E122} separa autodiagnóstico vs.\ clínico. \\
+1ª pessoa + terceiros (ecossistema familiar/clínico) & 1 (4,2\%) & \texttt{E109} & Contrasta emoções registradas por crianças com percepções de mães e terapeutas em campo real. \\
+Opinião pública / estigma + 1ª pessoa & 3 (12,5\%) & \texttt{E019, E099, E108} & Combina discurso social/estigma público e relatos de pares em X, blogs e memes no Instagram. \\
+Corpora mistos / não filtrados quanto à voz & 4 (16,7\%) & \texttt{E025, E028, E030, E065} & Sem separação explícita entre 1ª pessoa, cuidadores e comentários externos; risco de confundir opinião pública com sintoma. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{QP3 -- Representação e Operacionalização Afetiva}
+
+A operacionalização afetiva nos 24 estudos organiza-se em quatro frentes: (i) \textbf{polaridade ou valência} em 13 estudos (\texttt{E010}, \texttt{E014}, \texttt{E015}, \texttt{E018}, \texttt{E019}, \texttt{E025}, \texttt{E028}, \texttt{E030}, \texttt{E044}, \texttt{E058}, \texttt{E108}, \texttt{E116}, \texttt{E122}), abrangendo valência opinativa de estigma/tratabilidade (\texttt{E108}), autoimagem positiva/negativa e estigma internalizado (\texttt{E122}) e afeto sentido autorrelatado pós-recordação (\texttt{E116}); (ii) \textbf{emoções discretas, léxicos afetivos ou discurso emocional temático} em 7 estudos (\texttt{E004} com 27 emoções GoEmotions; \texttt{E013} com 21 categorias; \texttt{E099} com 16 códigos qualitativos e 7 emoções; \texttt{E109} com emojis e reflexão; \texttt{E113} com categorias LIWC; \texttt{E115} com fusão de GoEmotions; e \texttt{E117} com 16,14\% das publicações de TDAH em árabe associadas a sentimentos e dor relacional); (iii) \textbf{mineração opinativa por aspectos (ABSA)} em 1 estudo (\texttt{E016}, além da modelagem de transtornos como aspectos em \texttt{E030}); e (iv) \textbf{modelos dimensionais contínuos (VA / VAD) e dinâmica temporal} em 3 estudos: \texttt{E065} \cite{imanuel2026} (regressão de valência e \emph{arousal} em indonésio via SAM), \texttt{E114} \cite{teodorescu2023} (dinâmica temporal UED sobre NRC VAD em inglês) e \texttt{E121} \cite{heryadi2026} (que integra simultaneamente os 3 eixos VAD e as 8 emoções discretas de Plutchik em 109 características UED longitudinais).
+
+Dois achados conceituais são particularmente estruturantes. Em \texttt{E116} \cite{cafiero2024}, embora a estilometria textual tenha diferenciado adolescentes com TDAH dos controles (F1 = 0,77 por indivíduo), o sentimento sentido e autorrelatado pelos próprios participantes após recordar as memórias não apresentou associação estatística com o grupo, evidenciando que o \emph{afeto expresso no texto} não equivale automaticamente à \emph{experiência subjetiva sentida}. Complementarmente, em \texttt{E122} \cite{zhang2025plos}, usuários autodiagnosticados expressaram níveis significativamente mais altos de autoimagem negativa e estigma internalizado do que usuários com diagnóstico clínico relatado, além de apresentarem efeito moderado mais fraco da validação social -- reforçando que o status diagnóstico altera o perfil afetivo expresso em fóruns.
+
+\subsection{QP4 -- Avaliação, Qualidade de Relato, Risco de Viés e Sensibilidade}
+
+As métricas devem ser interpretadas segundo sua unidade de avaliação, separando-se rigorosamente desempenho global multi-transtorno de resultados específicos de TDAH: em \texttt{E122} \cite{zhang2025plos}, o corpus é 100\% TDAH ($\kappa = 0,92$, F1 = 0,95 em autoimagem positiva, 0,78 em autoimagem negativa e 0,79 em estigma internalizado); em \texttt{E121} \cite{heryadi2026}, o F1 médio multirrótulo foi 0,258, mas o TDAH atingiu especificamente o maior F1 binário entre oito transtornos (0,521 vs.\ 0,486 em redes temporais; McNemar $p \le 0,05$, 10 features UED exclusivas); em \texttt{E030}, F1 = 0,8446 é global (Tabela~19), cabendo ao TDAH 0,91\% positivo e 23,48\% negativo no denominador global de aspectos (Tabela~20); em \texttt{E018}, F1 = 0,70 foi validado em \emph{r/disability} antes da aplicação a \emph{r/ADHD} (48,3\% positivo; 51,7\% negativo); em \texttt{E016}, F1 = 0,718 é exclusivo do subcorpus TDAH; em \texttt{E108}, F1 varia de 0,65 a 0,79 nas cinco tarefas bilíngues ($p < 0,001$ EN vs.\ ES, com confundimento potencial entre BERTweet e BETO); em \texttt{E014}, F1 = 0,80--0,86 é médio entre 15 grupos; em \texttt{E117}, F1 = 0,88 é global e $\kappa = 0,73$ é específico do estrato TDAH; em \texttt{E065}, Pearson de 0,813/0,785 é global no corpus ($\alpha = 0,742/0,714$), sendo específico do TDAH o \emph{arousal} SD = 0,29 (vs.\ 0,18 na depressão); e em \texttt{E114}, as diferenças frente ao controle ($-0{,}018$ valência, $-0{,}021$ ativação, $-0{,}030$ dominância e maior variabilidade) são específicas do TDAH.
+
+A Tabela~\ref{tab:qualidade} reporta a rubrica própria de relato (\texttt{Q1}--\texttt{Q6}: soma = 130,5 / 144,0; média = \textbf{5,44}; mediana = \textbf{5,50}; gargalos em \textbf{Q4 = 0,77} e \textbf{Q6 = 0,77}). Na Tabela~\ref{tab:vies-individual}, a aplicação estrita da regra determinística sobre \texttt{D1}--\texttt{D5} classifica \textbf{6 estudos com risco global Baixo (25,0\%)}, \textbf{15 com risco Moderado (62,5\%)} e \textbf{3 com risco Alto (12,5\%: \texttt{E025, E028, E030})}. A regra resolve casos limítrofes sem exceções ad hoc: \texttt{E010} resulta \textbf{Moderado} por conter um único domínio alto (\texttt{D2=A}, API não validada em fala infantil; sigilo hospitalar em coorte única é \texttt{D5=M}); \texttt{E099} resulta \textbf{Baixo} por exibir zero domínios \texttt{A}, \texttt{D4=B} e $2/4 = 50\%$ dos domínios aplicáveis em \texttt{B} (\texttt{D3=NA}); e \texttt{E121} resulta \textbf{Moderado} ($1/5 = 20\%$ \texttt{B}) pela ausência de grupo controle saudável (\texttt{D4=M}). A análise de sensibilidade (Tabela~\ref{tab:sensibilidade}) demonstra que excluir os três estudos de risco alto ($N=21$) preserva integralmente as conclusões centrais e elimina 75\% dos corpora sem filtro de voz.
+
+\begin{table}[htbp]
+\centering
+\caption{Matriz individual de avaliação de qualidade (Q1--Q6) dos 24 estudos primários.}
+\label{tab:qualidade}
+\scriptsize
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.75cm}ccccccr>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Estudo} & \textbf{Q1} & \textbf{Q2} & \textbf{Q3} & \textbf{Q4} & \textbf{Q5} & \textbf{Q6} & \textbf{Tot.} & \textbf{Justificativa sintética / ponto crítico} \\
+\midrule
+\texttt{E004} \cite{chen2023} & 1,0 & 1,0 & 1,0 & 0,5 & 1,0 & 1,0 & 5,5 & Sem revalidação humana local do GoEmotions no corpus. \\
+\texttt{E010} \cite{vaucheret2020} & 1,0 & 1,0 & 1,0 & 0,5 & 1,0 & 1,0 & 5,5 & Rigor DSM-5 e bioética; sem controle típico e sem valid.\ da API. \\
+\texttt{E013} \cite{yang2023} & 0,5 & 1,0 & 1,0 & 1,0 & 1,0 & 1,0 & 5,5 & Estatística e ética fortes; r/ADHD é comparador secundário. \\
+\texttt{E014} \cite{low2020} & 1,0 & 1,0 & 0,5 & 1,0 & 1,0 & 1,0 & 5,5 & Dados/código abertos; detalhes das 4 features no suplemento. \\
+\texttt{E015} \cite{tunca2025} & 1,0 & 1,0 & 1,0 & 1,0 & 1,0 & 1,0 & 6,0 & Codificação humana ($\kappa=0,82$), coerência e protocolo ético. \\
+\texttt{E016} \cite{cavalcanti2017} & 1,0 & 1,0 & 1,0 & 0,5 & 1,0 & 0,5 & 5,0 & Baselines claros; concordância de anotação e ética limitadas. \\
+\texttt{E018} \cite{lomotey2025} & 1,0 & 1,0 & 1,0 & 1,0 & 1,0 & 0,5 & 5,5 & Comparação de modelos e validação; discussão ética breve. \\
+\texttt{E019} \cite{do2023} & 1,0 & 1,0 & 1,0 & 1,0 & 1,0 & 1,0 & 6,0 & Grande corpus coreano, transparência metodológica e privacidade. \\
+\texttt{E025} \cite{patel2025} & 1,0 & 0,5 & 1,0 & 0,5 & 0,5 & 0,5 & 4,0 & Rótulos pouco definidos, tabelas inconsistentes, sem ética/código. \\
+\texttt{E028} \cite{ram2025} & 1,0 & 0,5 & 1,0 & 1,0 & 1,0 & 0,5 & 5,0 & Artefato e baselines claros; tamanho do corpus e ética omissos. \\
+\texttt{E030} \cite{sutranggono2024} & 1,0 & 1,0 & 1,0 & 0,5 & 1,0 & 0,5 & 5,0 & Texto integral verificado (Tab.\ 18--20); sem validação externa/ética. \\
+\texttt{E044} \cite{kumar2026} & 1,0 & 1,0 & 1,0 & 0,5 & 1,0 & 1,0 & 5,5 & Privacidade exemplar; usa TextBlob sem validação manual. \\
+\texttt{E058} \cite{kalantari2023} & 1,0 & 1,0 & 1,0 & 0,5 & 1,0 & 0,5 & 5,0 & Validação manual de tópicos; sem baseline de sentimento/ética. \\
+\texttt{E065} \cite{imanuel2026} & 1,0 & 1,0 & 1,0 & 1,0 & 1,0 & 0,5 & 5,5 & 10 anotadores SAM, SHAP e IRB; código não disponibilizado. \\
+\texttt{E099} \cite{zhang2026} & 1,0 & 1,0 & 1,0 & 1,0 & 1,0 & 1,0 & 6,0 & Desenho misto, triangulação clínica, $\alpha$ e ética detalhada. \\
+\texttt{E108} \cite{batistetti2026} & 1,0 & 1,0 & 1,0 & 0,5 & 1,0 & 0,5 & 5,0 & 15 anos e IRB; sem $\kappa$, baselines comparativos ou código aberto. \\
+\texttt{E109} \cite{stefanidi2025} & 1,0 & 1,0 & 1,0 & 0,5 & 1,0 & 1,0 & 5,5 & Campo real (2 países), ética/suplemento abertos; sem $\kappa$ formal. \\
+\texttt{E113} \cite{coppersmith2015} & 1,0 & 1,0 & 1,0 & 0,5 & 1,0 & 0,5 & 5,0 & Controles pareados e IRB; sem validação humana de LIWC/código. \\
+\texttt{E114} \cite{teodorescu2023} & 1,0 & 1,0 & 1,0 & 1,0 & 1,0 & 1,0 & 6,0 & Grande coorte, rigor estatístico, ética e código aberto (GitHub). \\
+\texttt{E115} \cite{zanwar2023} & 1,0 & 1,0 & 1,0 & 1,0 & 1,0 & 0,5 & 5,5 & Ablação/fusão rigorosa; correlações de saídas autom.\ e acesso restrito. \\
+\texttt{E116} \cite{cafiero2024} & 1,0 & 1,0 & 1,0 & 0,5 & 1,0 & 1,0 & 5,5 & DSM-5, ética suíça e Zenodo; amostra pequena ($n=66$) e repetições. \\
+\texttt{E117} \cite{alqahtani2026} & 1,0 & 1,0 & 1,0 & 1,0 & 1,0 & 1,0 & 6,0 & GPT-4.1 validado ($\kappa=0,73$), ética exemplar e GitHub aberto. \\
+\texttt{E121} \cite{heryadi2026} & 1,0 & 1,0 & 1,0 & 1,0 & 1,0 & 0,5 & 5,5 & 8.095 usuários, 11 emoções, McNemar; sem código aberto/controle típico. \\
+\texttt{E122} \cite{zhang2025plos} & 1,0 & 1,0 & 1,0 & 1,0 & 1,0 & 1,0 & 6,0 & 452k posts \emph{r/ADHD}, $\kappa=0,92$, F1 por construto e OSF aberto. \\
+\midrule
+\textbf{Média ($n=24$)} & \textbf{0,98} & \textbf{0,96} & \textbf{0,98} & \textbf{0,77} & \textbf{0,98} & \textbf{0,77} & \textbf{5,44} & \textbf{Mediana: 5,50 \;|\; Soma: 130,5 / 144,0 pontos} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Matriz própria individualizada de risco de viés dos 24 estudos nos domínios D1--D5 (regra determinística: B = Baixo; M = Moderado; A = Alto; NA = Não aplicável).}
+\label{tab:vies-individual}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.65cm}cccccc>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Estudo} & \textbf{D1} & \textbf{D2} & \textbf{D3} & \textbf{D4} & \textbf{D5} & \textbf{Glob.} & \textbf{Justificativa individualizada e aplicação da regra} \\
+\midrule
+\texttt{E004} \cite{chen2023} & M & M & NA & B & M & \textbf{M} & Controle pareado ($\kappa=1,0$); GoEmotions sem calibração local ($1/4$ \texttt{B}). \\
+\texttt{E010} \cite{vaucheret2020} & B & A & NA & M & M & \textbf{M} & DSM-5 e sigilo clínico (\texttt{D5=M}); 1 único \texttt{A} (\texttt{D2}: API em fala infantil). \\
+\texttt{E013} \cite{yang2023} & M & M & NA & B & M & \textbf{M} & Controles e replicação 2019/2020; proxy comunitário e léxico ($1/4$ \texttt{B}). \\
+\texttt{E014} \cite{low2020} & M & M & B & B & B & \textbf{B} & 1 post/usuário, 5 modelos, controles e dados abertos ($3/5=60\%$ \texttt{B}, $0$ \texttt{A}). \\
+\texttt{E015} \cite{tunca2025} & M & M & NA & B & M & \textbf{M} & $\kappa=0,82$ em tópicos e sensibilidade (\texttt{D4=B}); VADER unidimensional ($1/4$ \texttt{B}). \\
+\texttt{E016} \cite{cavalcanti2017} & M & M & M & M & M & \textbf{M} & 802 reviews e 3 baselines; anotador único (sem $\kappa$) e CV sem autor (\texttt{NR}). \\
+\texttt{E018} \cite{lomotey2025} & M & M & M & B & M & \textbf{M} & 4 modelos de tópico e 3 afetivos; SiEBERT validado fora de \emph{r/ADHD} ($1/5$ \texttt{B}). \\
+\texttt{E019} \cite{do2023} & M & M & NA & M & M & \textbf{M} & Multicanal coreano; mistura vozes discursivas e léxico sem $\kappa$ ($0/4$ \texttt{B}). \\
+\texttt{E025} \cite{patel2025} & A & A & M & A & A & \textbf{A} & 4 \texttt{A} demonstrados: sem voz, classes 0/1/2 indef.\ e erros tabulares (\texttt{D3=M} \texttt{NR}). \\
+\texttt{E028} \cite{ram2025} & A & A & M & M & M & \textbf{A} & 2 \texttt{A} demonstrados: sem voz (\texttt{D1}) e sent.\ 67,38\% s/ ouro (\texttt{D2}); omissões \texttt{M}. \\
+\texttt{E030} \cite{sutranggono2024} & A & A & M & M & M & \textbf{A} & 2 \texttt{A} demonstrados: rótulos/sentimento autom.\ não auditados; omissões \texttt{M}. \\
+\texttt{E044} \cite{kumar2026} & M & A & NA & M & M & \textbf{M} & Compara 14 subreddits; 1 único \texttt{A} (\texttt{D2}: TextBlob sem validação manual). \\
+\texttt{E058} \cite{kalantari2023} & M & A & NA & M & M & \textbf{M} & Valida tópicos NMF; 1 único \texttt{A} (\texttt{D2}: VADER sem validação manual). \\
+\texttt{E065} \cite{imanuel2026} & A & B & M & B & M & \textbf{M} & 10 anotadores SAM (\texttt{D2=B}); split \texttt{NR} (\texttt{D3=M}) e 1 \texttt{A} (\texttt{D1}: sem voz). \\
+\texttt{E099} \cite{zhang2026} & M & B & NA & B & M & \textbf{B} & Triangulação clínica + $\alpha$ humano ($2/4=50\%$ \texttt{B}, \texttt{D4=B}, $0$ \texttt{A}). \\
+\texttt{E108} \cite{batistetti2026} & M & M & M & M & M & \textbf{M} & 15 anos EN/ES; $\kappa$ e split por conta \texttt{NR} e modelos distintos ($0/5$ \texttt{B}). \\
+\texttt{E109} \cite{stefanidi2025} & B & M & NA & M & B & \textbf{M} & Campo em 2 países e supl.\ aberto ($2/4$ \texttt{B}), mas $N=18$ sem inferência (\texttt{D4=M}). \\
+\texttt{E113} \cite{coppersmith2015} & M & M & B & B & M & \textbf{M} & CV por usuário e controles pareados; LIWC estático ($2/5=40\% < 50\%$ \texttt{B}). \\
+\texttt{E114} \cite{teodorescu2023} & M & M & NA & B & B & \textbf{B} & Controles, Twitter+Reddit, correção estatística e GitHub ($2/4=50\%$ \texttt{B}, $0$ \texttt{A}). \\
+\texttt{E115} \cite{zanwar2023} & M & M & B & B & M & \textbf{M} & Split por usuário e ablação; correlações automáticas ($2/5=40\% < 50\%$ \texttt{B}). \\
+\texttt{E116} \cite{cafiero2024} & B & B & B & B & M & \textbf{B} & DSM-5, controle típico, afeto próprio, split individual e Zenodo ($4/5=80\%$ \texttt{B}). \\
+\texttt{E117} \cite{alqahtani2026} & B & M & NA & B & M & \textbf{B} & \emph{Disclosure} $\kappa=0,73$ (\texttt{D1=B}), léxico inicial (\texttt{D2=M}) e GitHub ($2/4=50\%$ \texttt{B}). \\
+\texttt{E121} \cite{heryadi2026} & M & M & B & M & M & \textbf{M} & Split por usuário e McNemar (\texttt{D3=B}), mas sem controle saudável (\texttt{D4=M}; $1/5$ \texttt{B}). \\
+\texttt{E122} \cite{zhang2025plos} & B & B & M & B & M & \textbf{B} & Autodiag.\ vs.\ clínico, $\kappa=0,92$ e OSF aberto ($3/5=60\%$ \texttt{B}, \texttt{D4=B}, $0$ \texttt{A}). \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{Regra determinística ($n=24$): Baixo (B) = 6 (25,0\%) \;|\; Moderado (M) = 15 (62,5\%) \;|\; Alto (A) = 3 (12,5\%)}} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Análise de sensibilidade da síntese narrativa ($N=24$ completo vs.\ subconjuntos restritos).}
+\label{tab:sensibilidade}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.10cm}>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{4.30cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Recorte analítico} & \textbf{Estudos ($n$)} & \textbf{Conclusões que permanecem robustas} & \textbf{O que muda ou enfraquece} \\
+\midrule
+Síntese principal vs.\ exclusão de Risco Alto (\texttt{E025, E028, E030}) & $N=24 \rightarrow N=21$ (\texttt{B}+\texttt{M}) & 0 em português; aceleração 2023--2026 ($83{,}3\% \rightarrow 81{,}0\%$); 3/3 estudos VA/VAD preservados (\texttt{E065, E114, E121}); achados de \texttt{E116} e \texttt{E122} intactos. & Corpora mistos sem filtro de voz caem de $16{,}7\%$ (4/24) para $4{,}8\%$ (1/21: \texttt{E065}); somem acurácias infladas (96--97\%); média \texttt{Q1}--\texttt{Q6} sobe de 5,44 para 5,55. \\
+Apenas confirmação clínica presencial DSM-5 & $n=2$ (\texttt{E010, E116}) & Viés endogrupal preservado (\texttt{E010}) e dissociação entre estilometria e afeto sentido (\texttt{E116}). & Perde-se cobertura de dinâmica longitudinal massiva, estigma on-line e farmacovigilância; amostras pequenas ($N \le 66$). \\
+Apenas voz filtrada/própria em 1ª pessoa & $n=16$ (exclui mistos/públicos) & Predomínio de sobrecarga, dor relacional, variabilidade de valência e contraste autodiagnóstico vs.\ clínico (\texttt{E122}). & Exclui infodemiologia de estigma público (\texttt{E019, E099, E108}) e regressão SAM indonésia (\texttt{E065}). \\
+Apenas medida afetiva validada no domínio (\texttt{D2=B}) & $n=4$ (\texttt{E065, E099, E116, E122}) & Dispersão de \emph{arousal} (\texttt{E065}), humor/surpresa (\texttt{E099}), afeto sentido vs.\ expresso (\texttt{E116}) e estigma internalizado (\texttt{E122}). & Séries UED com léxicos NRC estáticos (\texttt{E114, E121}) e dor relacional NMF/léxico inicial (\texttt{E117}, \texttt{D1=B} mas \texttt{D2=M}) passam a tendência exploratória. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\FloatBarrier
+
+\subsection{QP5 -- Aplicações, Ética e Síntese Crítica das Lacunas}
+
+As aplicações abrangem vigilância infodemiológica e análise de estigma (\texttt{E004}, \texttt{E014}, \texttt{E019}, \texttt{E108}, \texttt{E113}, \texttt{E117}, \texttt{E122}), suporte entre pares e dinâmicas emocionais longitudinais (\texttt{E013}, \texttt{E015}, \texttt{E018}, \texttt{E058}, \texttt{E099}, \texttt{E114}, \texttt{E121}), farmacovigilância (\texttt{E016}), apoio clínico-psicolinguístico e comunicação familiar (\texttt{E010}, \texttt{E109}, \texttt{E116}), privacidade (\texttt{E044}) e triagem assistida explicável (\texttt{E025}, \texttt{E028}, \texttt{E030}, \texttt{E065}, \texttt{E115}, \texttt{E121}). No plano ético, \texttt{E044} documenta crescimento de 50\% na preocupação com privacidade e \texttt{E109} relata tensões de compartilhamento parental sem anuência infantil; artefatos abertos existem em apenas 6 dos 24 estudos (25,0\%). A Tabela~\ref{tab:lacunas-evidencias} vincula cada lacuna aos estudos de suporte, seus limites e seu estatuto epistêmico (\emph{evidência estabelecida}, \emph{tendência observada} ou \emph{hipótese aberta}).
+
+\begin{table}[htbp]
+\centering
+\caption{Mapeamento crítico das lacunas: evidência de suporte, limites e implicações científicas.}
+\label{tab:lacunas-evidencias}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.65cm}>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{4.35cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Lacuna identificada} & \textbf{Suporte no corpus} & \textbf{Limite e estatuto epistêmico} & \textbf{Implicação científica direta} \\
+\midrule
+1.\ Lacuna em corpora em português & 24 primários (8 línguas; \texttt{E016} em EN) + SOL / BDTD / OASISBR & \emph{Evidência estabelecida nas fontes auditadas até 20/11/2026}; LILACS bloqueada (HTTP~403) impede afirmar inexistência absoluta. & Construir corpus em PT-BR com categorias informadas pela literatura qualitativa nacional \cite{caliman2014,barbarini2020}. \\
+2.\ Separação de voz e status diagnóstico & \texttt{E117} (\emph{disclosure}), \texttt{E122} (autodiag.\ vs.\ clínico), \texttt{E010/E116} (DSM-5) & \emph{Evidência estabelecida}: 16,7\% não filtram voz e apenas 2/24 têm DSM-5 presencial; sobreposição em \emph{r/ADHD}. & Filtrar explicitamente 1ª pessoa, terceiros e informativo, demarcando autodiagnóstico vs.\ clínico referido. \\
+3.\ Valor incremental de VA/VAD e emoções finas & \texttt{E065} (SAM), \texttt{E114, E121} (UED); 13/24 restritos a polaridade & \emph{Tendência observada / hipótese experimental}: \texttt{E114} e \texttt{E121} compartilham o \emph{Twitter-STMHD} e usam léxicos estáticos; falta teste pareado contra polaridade. & Testar ganho preditivo real de VA + emoções frente à polaridade e ao texto bruto em uma mesma tarefa. \\
+4.\ Vazamento por autor e validade externa & \texttt{E014, E113, E115, E116, E121} (\texttt{D3=B}) vs.\ 8 estudos \texttt{M} (\texttt{NR}) & \emph{Evidência estabelecida}: splits por post inflacionam métricas quando um usuário contribui com múltiplos relatos. & Impor partições e \emph{bootstrap} estritamente agrupados por autor e conversa. \\
+5.\ Uso calibrado de LLMs afetivos & Apenas \texttt{E117} (GPT-4.1 em filtro) e \texttt{E065} (GPT-4o-mini auxiliar) & \emph{Hipótese aberta}: nenhum estudo avaliou sistematicamente LLMs calibrados na predição multidimensional de TDAH. & Avaliar LLM calibrado sob mesma capacidade de dados de referência e métricas de calibração (Brier). \\
+6.\ Governança ética e pacotes abertos & \texttt{E014, E109, E114, E116, E117, E122} abertos; \texttt{E044, E109} (privacidade) & \emph{Evidência estabelecida}: 75,0\% sem código/dados abertos (\texttt{Q6=0,77}) e diretrizes éticas heterogêneas. & Publicar manual de anotação, código e protocolo de anonimização sem expor textos brutos sensíveis. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\FloatBarrier
+
+\section{Discussão Interdisciplinar e Ameaças à Validade}
+
+\textbf{Contribuição própria frente a revisões anteriores e convergência clínico-computacional.} Diferentemente de revisões narrativas gerais sobre detecção de transtornos mentais em PLN \cite{zhang2022} e da revisão sistemática clínica de EMA sobre desregulação emocional no TDAH baseada em escalas fechadas \cite{poetar2026}, esta RSL demonstra que: (i) medidas textuais de dinâmica emocional (\texttt{E114}, \texttt{E121} -- observada a dependência mútua no \emph{Twitter-STMHD}) e regressão SAM independente (\texttt{E065}) convergem ao indicar maior variabilidade de valência e dispersão de ativação (\emph{arousal} SD = 0,29 vs.\ 0,18 na depressão), mas tal convergência permanece uma \emph{hipótese experimental} até ser confrontada com polaridade e texto direto sob condições idênticas; (ii) o status diagnóstico autorreferido modera expressões de autoimagem negativa e estigma internalizado (\texttt{E122}); e (iii) afeto expresso no texto não equivale à experiência subjetiva sentida pelo autor (\texttt{E116}).
+
+\textbf{Cenário brasileiro ampliado (SOL, SciELO, BDTD e OASISBR).} Na SOL (SBC OpenLib), além da auditoria integral dos 55 trabalhos com ``TDAH'' (desde 2010) e 69 com ``ADHD'' (desde 2011) e da varredura sobre o prefixo DOI \texttt{10.5753} (101 registros), registraram-se estudos sobre jogos sérios \cite{alves2026}, metaverso \cite{marinho2025}, vivências qualitativas em inglês \cite{goelzer2026} e modelagem de tópicos sobre falta de atenção genérica \cite{rizzo2026}. Somadas às verificações auxiliares na \textbf{BDTD} (4 registros; 0 elegíveis), no \textbf{OASISBR/IBICT} (7 registros, re-capturando apenas \texttt{E007}) e no prefixo \texttt{10.1590} da SciELO (576 registros), sustenta-se a conclusão delimitada: \emph{não foram identificados estudos computacionais elegíveis de análise afetiva em corpora em português nas fontes e estratégias auditadas até 20 de novembro de 2026}, coexistindo com literatura qualitativa brasileira consolidada \cite{landskron2008,caliman2014,barbarini2020,azevedo2024}.
+
+\textbf{Ameaças à validade e limites documentados.} Quatro limites requerem registro transparente: (i) \emph{cobertura das fontes}, dado o bloqueio HTTP~403 na LILACS/BVS, a limitação inerente a buscas auxiliares por prefixo DOI e a ausência de resumo embutido em 49.461 entradas antigas de \texttt{acl.bib.gz}; (ii) \emph{concordância inter-revisor}, pois a triagem, a extração e o risco de viés aguardam preenchimento independente pelo segundo avaliador nos quatro instrumentos cegos preparados ($n=51$ na Etapa~1, $n=10$ e $n=40$ na Etapa~2, e $n=24$ na extração/viés) antes da submissão final; (iii) \emph{recuperação e dependência de corpora}, com um único relatório não recuperado (\texttt{E046} \cite{lwin2026}) e sobreposição documentada entre \texttt{E114}/\texttt{E121} (\emph{Twitter-STMHD}) e entre estudos de \emph{r/ADHD}; e (iv) \emph{evolução retrospectiva do protocolo}, visto que a remoção do corte de ano e a expansão vocabular/multidisciplinar (\texttt{v3}--\texttt{v5}) aperfeiçoaram retrospectivamente o protocolo inicial (\texttt{v1}--\texttt{v2}), estando integralmente auditadas em \texttt{roteiro\_conducao\_rsl.md}.
+
+\section{Proposta de Artigo Derivada da RSL}
+
+Como desdobramento futuro para a dissertação (distinto dos resultados já estabelecidos por esta RSL), especifica-se um protocolo experimental à prova de circularidade:
+
+\begin{itemize}
+  \item \textbf{Desfecho ordinal textual único e prevenção de circularidade:} define-se como desfecho principal não clínico a \textbf{intensidade de sofrimento afetivo expresso no relato} em três classes ordinais com fronteiras operacionais explícitas no manual de anotação: \emph{0 -- ausente/baixo} (relato informativo, neutro, positivo ou manejo cotidiano sem marcadores de angústia), \emph{1 -- moderado} (frustração, desgaste ou ansiedade situacional sem desamparo agudo) e \emph{2 -- elevado} (angústia intensa, exaustão emocional, dor relacional severa ou crise afetiva expressa), distinguindo afeto expresso de experiência sentida \cite{cafiero2024} e anotando \emph{sobrecarga executiva} e \emph{estigma internalizado} como variáveis complementares independentes. Para impedir circularidade, o desfecho nunca será derivado mecanicamente de escores de polaridade/VA/emoções: provém de anotação humana holística independente (piloto prévio + resolução documentada de divergências), e no conjunto de teste os grupos \textbf{[A]}, \textbf{[B]} e \textbf{[C]} utilizam exclusivamente predições afetivas \emph{out-of-sample} (sem acesso a rótulos-ouro intermediários), restringindo treino e ajuste de hiperparâmetros às dobras de treinamento.
+  \item \textbf{Comparação justa e plano estatístico:} sob o mesmo corpus em português brasileiro (filtrado por voz: 1ª pessoa autodiagnóstico vs.\ clínico referido, terceiros e informativo), mesma capacidade/orçamento de ajuste e partições estritamente disjuntas por autor e conversa, comparam-se \textbf{[0] texto direto fim a fim}, \textbf{[A] polaridade}, \textbf{[B] polaridade + valência/\emph{arousal}} e \textbf{[C] polaridade + valência/\emph{arousal} + emoções discretas} (BERTimbau, XLM-RoBERTa e LLM calibrado). Fixa-se \textbf{Macro-F1} como métrica primária, acompanhada de \textbf{MAE ordinal}, \textbf{$\kappa$ ponderado quadrático}, \textbf{recall por classe}, \textbf{AUROC multiclasse macro (\emph{one-vs-rest})} e \textbf{Brier Score}, com intervalos de confiança de 95\% por \emph{cluster bootstrap} agrupado por autor, testes pareados com correção de Holm-Bonferroni e compromisso explícito de reportar resultados nulos caso as camadas afetivas não superem \textbf{[0]}.
+\end{itemize}
+
+\section{Conclusão}
+
+A condução multidisciplinar sem limite inicial de ano em nove buscas sistemáticas concluídas (cinco com expansão afetiva), aliada a uma tentativa documentada (LILACS), verificações auxiliares brasileiras (BDTD e OASISBR) e três iterações rastreáveis de \emph{snowballing} (1.637 vínculos; 1.522 únicos), resultou em 205 registros únicos ($198$ na Via~1 + $7$ exclusivos na Via~2), 41 relatórios buscados, um não recuperado (\texttt{E046} \cite{lwin2026}), 40 avaliados em texto integral e \textbf{24 estudos primários} (2015--2026; 83,3\% em 2023--2026) em oito idiomas. A revisão comprovou a unicidade aritmética entre vias, mapeou dependências de corpora (\emph{Twitter-STMHD} e \emph{r/ADHD}), aplicou regra determinística de risco de viés (\texttt{D1}--\texttt{D5}: 25,0\% baixo, 62,5\% moderado e 12,5\% alto) com análise de sensibilidade ($N=21$) e verificou que não foram identificados estudos computacionais elegíveis em português nas fontes auditadas até 20/11/2026, entregando contribuição autônoma e base rigorosa para a pesquisa futura.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+
+\bibitem[Alqahtani et al. 2026]{alqahtani2026}
+Alqahtani, A.~A., Salama, R.~A., and Diab, M.~T. (2026).
+\newblock Understanding the sociocultural dimensions of mental health discourse in {A}rabic {X} communities.
+\newblock In \emph{Proceedings of the 11th SMM4H-HeaRD 2026 Workshop}, pages 286--304. ACL.
+\newblock DOI: \url{https://doi.org/10.18653/v1/2026.smm4h-1.47}.
+
+\bibitem[Alves and Mota 2026]{alves2026}
+Alves, P. O.~C. and Mota, R. R.~d. (2026).
+\newblock Desenvolvimento de um aplicativo com estratégias gamificadas para rotinas de estudo de adolescentes com {TDAH}.
+\newblock In \emph{Anais do Simpósio Brasileiro de Jogos e Entretenimento Digital (SBGames)}. SBC.
+\newblock DOI: \url{https://doi.org/10.5753/sbgames.2026.25657}.
+
+\bibitem[Azevedo and Vale 2024]{azevedo2024}
+Azevedo, A. K.~S. and Vale, D. C. G.~A. (2024).
+\newblock Experiência de ser criança com {TDAH}: compreensão hermenêutica-heideggeriana.
+\newblock \emph{Revista Latinoamericana de Psicopatologia Fundamental}, 27:e220742.
+\newblock DOI: \url{https://doi.org/10.1590/1415-4714.e220742}.
+
+\bibitem[Barbarini 2020]{barbarini2020}
+Barbarini, T.~A. (2020).
+\newblock Corpos, mentes, emoções: uma análise sobre {TDAH} e socialização infantil.
+\newblock \emph{Psicologia \& Sociedade}, 32:e173058.
+\newblock DOI: \url{https://doi.org/10.1590/1807-0310/2020v32173058}.
+
+\bibitem[Cafiero et al. 2024]{cafiero2024}
+Cafiero, F., Barrios~Rudloff, J., and Gabay, S. (2024).
+\newblock Harnessing linguistic analysis for {ADHD} diagnosis support: A stylometric approach to self-defining memories.
+\newblock In \emph{Proceedings of the 5th RaPID Workshop @ LREC-COLING 2024}, pages 87--94. ELRA/ICCL.
+\newblock URL: \url{https://aclanthology.org/2024.rapid-1.10/}.
+
+\bibitem[Caliman and Rodrigues 2014]{caliman2014}
+Caliman, L.~V. and Rodrigues, P. H.~P. (2014).
+\newblock A experiência do uso de metilfenidato em adultos diagnosticados com {TDAH}.
+\newblock \emph{Psicologia em Estudo}, 19(1):125--134.
+\newblock DOI: \url{https://doi.org/10.1590/1413-7372189590012}.
+
+\bibitem[Cavalcanti and Prudêncio 2017]{cavalcanti2017}
+Cavalcanti, D. and Prudêncio, R. (2017).
+\newblock Aspect-based opinion mining in drug reviews.
+\newblock In \emph{Progress in Artificial Intelligence (EPIA 2017)}, volume 10423 of \emph{LNCS}, pages 815--827. Springer.
+\newblock DOI: \url{https://doi.org/10.1007/978-3-319-65340-2_66}.
+
+\bibitem[Chen et al. 2023]{chen2023}
+Chen, L., Jeong, J., Simpkins, B., and Ferrara, E. (2023).
+\newblock Exploring the behavior of users with Attention-Deficit/Hyperactivity Disorder on Twitter: Comparative analysis of tweet content and user interactions.
+\newblock \emph{Journal of Medical Internet Research}, 25:e43439.
+\newblock DOI: \url{https://doi.org/10.2196/43439}.
+
+\bibitem[Coppersmith et al. 2015]{coppersmith2015}
+Coppersmith, G., Dredze, M., Harman, C., and Hollingshead, K. (2015).
+\newblock From {ADHD} to {SAD}: Analyzing the language of mental health on {T}witter through self-reported diagnoses.
+\newblock In \emph{Proceedings of the 2nd Workshop on Computational Linguistics and Clinical Psychology (CLPsych)}, pages 1--10. ACL.
+\newblock DOI: \url{https://doi.org/10.3115/v1/W15-1201}.
+
+\bibitem[Do et al. 2023]{do2023}
+Do, R., Kim, S., Lim, Y.~B., Kim, S.-J., Kwon, H., Kim, J.-M., Lee, S., and Kim, B.-N. (2023).
+\newblock Korean adolescents' coping strategies on self-harm, {ADHD}, insomnia during {COVID-19}: Text mining of social media big data.
+\newblock \emph{Frontiers in Psychiatry}, 14:1192123.
+\newblock DOI: \url{https://doi.org/10.3389/fpsyt.2023.1192123}.
+
+\bibitem[Goelzer et al. 2026]{goelzer2026}
+Goelzer, N., Sartori, S., Cartagena, T., Kohl, K., Velloso, G., and Marczak, S. (2026).
+\newblock Understanding {ADHD} developers' challenges through the lens of developer experience: A qualitative study of the r/ADHD\_Programmers community on Reddit.
+\newblock In \emph{Anais do Simpósio Brasileiro de Engenharia de Software (SBES)}. SBC.
+\newblock DOI: \url{https://doi.org/10.5753/sbes.2026.26261}.
+
+\bibitem[Heryadi et al. 2026]{heryadi2026}
+Heryadi, C.~V., Qurotaini, L.~I., Wicaksono, A.~F., Jiwanggi, M.~A., Purwandari, B., and Budi, I. (2026).
+\newblock Quantifying emotion dynamics for multi-label detection of mental health disorders from {T}witter.
+\newblock \emph{IEEE Access}, 14:87557--87573.
+\newblock DOI: \url{https://doi.org/10.1109/ACCESS.2026.3698962}.
+
+\bibitem[Hong et al. 2018]{hong2018}
+Hong, Q.~N., Fàbregues, S., Bartlett, G., Boardman, F., Cargo, M., Dagenais, P., Gagnon, M.-P., Griffiths, F., Nicolau, B., O'Cathain, A., Rousseau, M.-C., Vedel, I., and Pluye, P. (2018).
+\newblock The Mixed Methods Appraisal Tool ({MMAT}) version 2018 for information professionals and researchers.
+\newblock \emph{Education for Information}, 34(4):285--291.
+\newblock DOI: \url{https://doi.org/10.3233/EFI-180221}.
+
+\bibitem[Imanuel et al. 2026]{imanuel2026}
+Imanuel, J.~V., Pramesti, D., and Fakhrurroja, H. (2026).
+\newblock A transformer-based approach to valence--arousal prediction in mental health-related social media texts.
+\newblock In \emph{Proceedings of the 13th International Conference on ICT for Smart Society (ICISS)}, pages 1--6. IEEE.
+\newblock DOI: \url{https://doi.org/10.1109/ICISS71466.2026.11715253}.
+
+\bibitem[Jian et al. 2025]{jian2025}
+Jian, S., Bhowmik, S., and Willet, B.~S. (2025).
+\newblock Coping with {ADHD} in college: Topic modeling and sentiment analysis of online peer discussions on Reddit.
+\newblock In \emph{Proceedings of EDM 2025 (Posters and Demos)}, pages 565--570. IEDMS.
+\newblock DOI: \url{https://doi.org/10.5281/zenodo.15870219}.
+
+\bibitem[Kalantari et al. 2023]{kalantari2023}
+Kalantari, N., Payandeh, A., Zampieri, M., and Motti, V.~G. (2023).
+\newblock Understanding the language of {ADHD} and autism communities on social media.
+\newblock In \emph{2023 IEEE International Conference on Big Data (BigData)}, pages 2188--2195. IEEE.
+\newblock DOI: \url{https://doi.org/10.1109/BigData59044.2023.10386833}.
+
+\bibitem[Karalunas et al. 2024]{karalunas2024}
+Karalunas, S.~L., Dude, J., Figuracion, M., and Lane, S.~P. (2024).
+\newblock Momentary dynamics implicate emotional features in the {ADHD} phenotype.
+\newblock \emph{Research on Child and Adolescent Psychopathology}, 52:1343--1356.
+\newblock DOI: \url{https://doi.org/10.1007/s10802-024-01206-9}.
+
+\bibitem[Kitchenham and Charters 2007]{kitchenham2007}
+Kitchenham, B. and Charters, S. (2007).
+\newblock Guidelines for performing Systematic Literature Reviews in Software Engineering.
+\newblock Technical Report EBSE-2007-01, Keele University and University of Durham.
+
+\bibitem[Knouse et al. 2008]{knouse2008}
+Knouse, L.~E., Mitchell, J.~T., Brown, L.~H., Silvia, P.~J., Kane, M.~J., Myin-Germeys, I., and Kwapil, T.~R. (2008).
+\newblock The expression of adult {ADHD} symptoms in daily life: An application of experience sampling methodology.
+\newblock \emph{Journal of Attention Disorders}, 11(6):652--663.
+\newblock DOI: \url{https://doi.org/10.1177/1087054707299411}.
+
+\bibitem[Kumar et al. 2026]{kumar2026}
+Kumar, J. K.~N., Surani, A.~U., Singh, H., and Das, S. (2026).
+\newblock Privacy discourse and emotional dynamics in mental health information interaction on Reddit.
+\newblock In \emph{Proceedings of the 2026 ACM SIGIR Conference on Human Information Interaction and Retrieval (CHIIR '26)}, pages 491--496. ACM.
+\newblock DOI: \url{https://doi.org/10.1145/3786304.3787875}.
+
+\bibitem[Landskron and Sperb 2008]{landskron2008}
+Landskron, L. M.~F. and Sperb, T.~M. (2008).
+\newblock Narrativas de professoras sobre o {TDAH}: um estudo de caso coletivo.
+\newblock \emph{Psicologia Escolar e Educacional}, 12(1):153--167.
+\newblock DOI: \url{https://doi.org/10.1590/S1413-85572008000100011}.
+
+\bibitem[Lomotey et al. 2025]{lomotey2025}
+Lomotey, R.~K., Kumi, S., Nyaku, C., and Deters, R. (2025).
+\newblock Voices of people with disabilities: Integrating topic modeling and sentiment analysis to study disability discourse on social media.
+\newblock \emph{IEEE Access}, 13:81569--81605.
+\newblock DOI: \url{https://doi.org/10.1109/ACCESS.2025.3566014}.
+
+\bibitem[Low et al. 2020]{low2020}
+Low, D.~M., Rumker, L., Talkar, T., Torous, J., Cecchi, G., and Ghosh, S.~S. (2020).
+\newblock Natural language processing reveals vulnerable mental health support groups and heightened health anxiety on Reddit during {COVID-19}: Observational study.
+\newblock \emph{Journal of Medical Internet Research}, 22(10):e22635.
+\newblock DOI: \url{https://doi.org/10.2196/22635}.
+
+\bibitem[Lwin et al. 2026]{lwin2026}
+Lwin, Y.~K., Oo, Y. Y.~N., Lu, S.~M., Tun, M.~T., and Linn, Z.~Z. (2026).
+\newblock Sentiment analysis on mental status.
+\newblock In \emph{Intelligent Computing and Communication}, volume 1839 of \emph{Lecture Notes in Networks and Systems}, pages 82--91. Springer Nature Switzerland.
+\newblock DOI: \url{https://doi.org/10.1007/978-3-032-18349-1_9}.
+
+\bibitem[Marinho et al. 2025]{marinho2025}
+Marinho, I.~d.~C., Ribeiro, A., Vieira, V., Pestana, M.~C., and Amorim, A.~M. (2025).
+\newblock Avatar-mediated interaction and collaboration: Perceptions of individuals with {ADHD} in the metaverse context.
+\newblock In \emph{Anais do Simpósio Brasileiro de Sistemas Colaborativos (SBSC)}. SBC.
+\newblock DOI: \url{https://doi.org/10.5753/sbsc.2025.7023}.
+
+\bibitem[Page et al. 2021]{page2021}
+Page, M.~J., McKenzie, J.~E., Bossuyt, P.~M., Boutron, I., Hoffmann, T.~C., Mulrow, C.~D., Shamseer, L., Tetzlaff, J.~M., Akl, E.~A., Brennan, S.~E., et al. (2021).
+\newblock The {PRISMA} 2020 statement: An updated guideline for reporting systematic reviews.
+\newblock \emph{BMJ}, 372:n71.
+\newblock DOI: \url{https://doi.org/10.1136/bmj.n71}.
+
+\bibitem[Patel et al. 2025]{patel2025}
+Patel, R., Dwivedi, K., Singh, R., Tiwary, I., Muniraj, M., Adhikari, M.~S., and Tripathi, S.~K. (2025).
+\newblock Investigation of sentiment analysis for the diagnosis of {ADHD}.
+\newblock \emph{SN Computer Science}, 6:633.
+\newblock DOI: \url{https://doi.org/10.1007/s42979-025-04175-y}.
+
+\bibitem[Poetar and Nistor 2026]{poetar2026}
+Poetar, C.-R. and Nistor, A. (2026).
+\newblock Ecological momentary assessment of emotion dysregulation in Attention-Deficit/Hyperactivity Disorder: A systematic review.
+\newblock \emph{Psychiatric Quarterly}.
+\newblock DOI: \url{https://doi.org/10.1007/s11126-026-10291-6}.
+
+\bibitem[Rethlefsen et al. 2021]{rethlefsen2021}
+Rethlefsen, M.~L., Kirtley, S., Waffenschmidt, S., Ayala, A.~P., Moher, D., Page, M.~J., Koffel, J.~B., and PRISMA-S Group (2021).
+\newblock {PRISMA-S}: An extension to the {PRISMA} statement for reporting literature searches in systematic reviews.
+\newblock \emph{Systematic Reviews}, 10:39.
+\newblock DOI: \url{https://doi.org/10.1186/s13643-020-01542-z}.
+
+\bibitem[Rizzo and Lima Filho 2026]{rizzo2026}
+Rizzo, I. S.~C. and Lima~Filho, S. (2026).
+\newblock Uso problemático de mídias sociais e falta de atenção: uma análise via arquitetura de processamento de linguagem natural híbrida.
+\newblock In \emph{Anais Estendidos do Simpósio Brasileiro de Bancos de Dados (SBBD)}, pages 314--320. SBC.
+\newblock DOI: \url{https://doi.org/10.5753/sbbd_estendido.2026.249625}.
+
+\bibitem[Rosen et al. 2013]{rosen2013}
+Rosen, P.~J., Epstein, J.~N., and Van~Orden, G. (2013).
+\newblock I know it when I quantify it: Ecological momentary assessment and recurrence quantification analysis of emotion dysregulation in children with {ADHD}.
+\newblock \emph{ADHD Attention Deficit and Hyperactivity Disorders}, 5(3):283--294.
+\newblock DOI: \url{https://doi.org/10.1007/s12402-013-0101-2}.
+
+\bibitem[Seetha Ram et al. 2025]{ram2025}
+Seetha~Ram, G.~S., Elavazhagan, R., and Yang, L. (2025).
+\newblock {NeuroPulse}: Transformer-based sentiment and topic modeling for psychological risk assessment.
+\newblock In \emph{Proceedings of the 15th International Workshop on Computer Science and Engineering (WCSE 2025)}, pages 37--44.
+\newblock DOI: \url{https://doi.org/10.18178/wcse.2025.06.007}.
+
+\bibitem[Skirrow et al. 2014]{skirrow2014}
+Skirrow, C., Ebner-Priemer, U., Reinhard, I., Malliaris, Y., Kuntsi, J., and Asherson, P. (2014).
+\newblock Everyday emotional experience of adults with attention deficit hyperactivity disorder: Evidence for reactive and endogenous emotional lability.
+\newblock \emph{Psychological Medicine}, 44(16):3571--3583.
+\newblock DOI: \url{https://doi.org/10.1017/S0033291714001032}.
+
+\bibitem[Stefanidi et al. 2025]{stefanidi2025}
+Stefanidi, E., Wagener, N., Chatzakis, I., Woźniak, P.~W., Ntoa, S., Margetis, G., Rogers, Y., and Niess, J. (2025).
+\newblock Supporting communication and well-being with a multi-stakeholder mobile app: Lessons learned from a field study with {ADHD} children and their caregivers.
+\newblock \emph{Proceedings of the ACM on Human-Computer Interaction}, 9(2):CSCW177.
+\newblock DOI: \url{https://doi.org/10.1145/3711075}.
+
+\bibitem[Sutranggono and Sarno 2024]{sutranggono2024}
+Sutranggono, A.~N. and Sarno, R. (2024).
+\newblock Detection and sentiment analysis based on mental disorders aspects using bidirectional gated recurrent unit and semantic similarity.
+\newblock \emph{International Journal of Intelligent Engineering and Systems}, 17(4):1--15.
+\newblock DOI: \url{https://doi.org/10.22266/IJIES2024.0831.01}.
+
+\bibitem[Teodorescu et al. 2023]{teodorescu2023}
+Teodorescu, D., Cheng, T., Fyshe, A., and Mohammad, S.~M. (2023).
+\newblock Language and mental health: Measures of emotion dynamics from text as linguistic biosocial markers.
+\newblock In \emph{Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (EMNLP 2023)}, pages 3117--3133. ACL.
+\newblock DOI: \url{https://doi.org/10.18653/v1/2023.emnlp-main.188}.
+
+\bibitem[Tiosso Batistetti et al. 2026]{batistetti2026}
+Tiosso~Batistetti, V., Sanchez, F.~G., Varaona, A., Lara-Abelenda, F., Pinto~da Costa, M., Chart-Pascual, J.~P., Rodriguez-Quiroga, A., Quintero, J., and Alvarez-Mon, M.~A. (2026).
+\newblock Evaluating public sentiment on Attention-Deficit/Hyperactivity Disorder and Autism Spectrum Disorder compared with other mental health disorders from posts on {X} (formerly known as Twitter): Longitudinal analysis.
+\newblock \emph{JMIR Infodemiology}, 6:e74440.
+\newblock DOI: \url{https://doi.org/10.2196/74440}.
+
+\bibitem[Tunca 2025]{tunca2025}
+Tunca, S. (2025).
+\newblock Algorithms of emotion: A hybrid {NLP} analysis of neurodivergent Reddit communities.
+\newblock \emph{Acta Psychologica}, 260:105519.
+\newblock DOI: \url{https://doi.org/10.1016/j.actpsy.2025.105519}.
+
+\bibitem[Vaucheret Paz et al. 2020]{vaucheret2020}
+Vaucheret~Paz, E., Martino, M., Hyland, M., Corletto, M., Puga, C., Peralta, M., Deltetto, N., Kuhlmann, T., Cavalié, D., Leist, M., Duarte, B., and Lascombes, I. (2020).
+\newblock Sentiment analysis in children with neurodevelopmental disorders in an ingroup/outgroup setting.
+\newblock \emph{Journal of Autism and Developmental Disorders}, 50(1):162--170.
+\newblock DOI: \url{https://doi.org/10.1007/s10803-019-04242-3}.
+
+\bibitem[Whalen et al. 2006]{whalen2006}
+Whalen, C.~K., Henker, B., Jamner, L.~D., Ishikawa, S.~S., Floro, J.~N., Swindle, R., Perwien, A.~R., and Johnston, J.~A. (2006).
+\newblock Toward mapping daily challenges of living with {ADHD}: Maternal and child perspectives using electronic diaries.
+\newblock \emph{Journal of Abnormal Child Psychology}, 34(1):111--126.
+\newblock DOI: \url{https://doi.org/10.1007/s10802-005-9008-5}.
+
+\bibitem[Wohlin 2014]{wohlin2014}
+Wohlin, C. (2014).
+\newblock Guidelines for snowballing in systematic literature studies and a replication in software engineering.
+\newblock In \emph{Proceedings of the 18th International Conference on Evaluation and Assessment in Software Engineering (EASE '14)}, pages 1--10. ACM.
+\newblock DOI: \url{https://doi.org/10.1145/2601248.2601268}.
+
+\bibitem[Yang et al. 2023]{yang2023}
+Yang, G., King, S.~G., Lin, H.-M., and Goldstein, R.~Z. (2023).
+\newblock Emotional expression on social media support forums for substance cessation: Observational study of text-based Reddit posts.
+\newblock \emph{Journal of Medical Internet Research}, 25:e45267.
+\newblock DOI: \url{https://doi.org/10.2196/45267}.
+
+\bibitem[Zanwar et al. 2023]{zanwar2023}
+Zanwar, S., Li, X., Wiechmann, D., Qiao, Y., and Kerz, E. (2023).
+\newblock What to fuse and how to fuse: Exploring emotion and personality fusion strategies for explainable mental disorder detection.
+\newblock In \emph{Findings of the Association for Computational Linguistics: ACL 2023}, pages 8926--8940. ACL.
+\newblock DOI: \url{https://doi.org/10.18653/v1/2023.findings-acl.568}.
+
+\bibitem[Zhang et al. 2022]{zhang2022}
+Zhang, T., Schoene, A.~M., Ji, S., and Ananiadou, S. (2022).
+\newblock Natural language processing applied to mental illness detection: A narrative review.
+\newblock \emph{npj Digital Medicine}, 5:46.
+\newblock DOI: \url{https://doi.org/10.1038/s41746-022-00589-7}.
+
+\bibitem[Zhang et al. 2025]{zhang2025plos}
+Zhang, X., Oh, Y.~J., Zhang, Y., and Zhu, J. (2025).
+\newblock Seeking validation in the digital age: The impact of validation seeking on self-image and internalized stigma among self- vs.\ clinically diagnosed individuals on r/{ADHD}.
+\newblock \emph{PLOS ONE}, 20(10):e0331856.
+\newblock DOI: \url{https://doi.org/10.1371/journal.pone.0331856}.
+
+\bibitem[Zhang et al. 2026]{zhang2026}
+Zhang, F., Fu, J., Chen, K., and Ray, L.~C. (2026).
+\newblock Laughing through the struggles: Understanding {ADHD} experience and community engagement through memes and comments on Instagram.
+\newblock In \emph{Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems (CHI '26)}. ACM.
+\newblock DOI: \url{https://doi.org/10.1145/3772318.3790540}.
+
+\end{thebibliography}
+\endgroup
+
+\FloatBarrier
+\appendix
+\section*{Apêndice A -- Strings 100\% Literais Executadas por Fonte (PRISMA-S)}
+\label{app:strings}
+
+Para plena reprodutibilidade conforme o item~7 do PRISMA 2020 e o PRISMA-S \cite{page2021,rethlefsen2021}, reproduzem-se abaixo -- sem quaisquer abreviações ou variáveis substitutas -- as consultas literais exatas executadas em cada uma das dez fontes (também disponíveis em texto plano para cópia direta em \texttt{apendice\_strings\_literais\_prisma\_s.txt}).
+
+\begingroup
+\shorthandoff{"}
+\scriptsize
+\raggedright
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+\textbf{1. Scopus} (19/11/2026 | Campo: \texttt{TITLE-ABS-KEY} | Sem limite inicial; $\le 2026$ | Bruto: 161; Filtrado: 122):\\
+\texttt{TITLE-ABS-KEY(("attention deficit hyperactivity disorder" OR "attention-deficit/hyperactivity disorder" OR "ADHD" OR "TDAH" OR "transtorno do déficit de atenção e hiperatividade") AND (("sentiment analysis" OR "sentiment classification" OR "opinion mining" OR "emotion analysis" OR "emotion detection" OR "affective computing" OR "análise de sentimentos" OR "mineração de opinião" OR "análise de emoções") OR (("public sentiment" OR "emotional expression" OR "emotion dynamics" OR "valence" OR "arousal" OR "polarity" OR "stigma" OR "expressão emocional" OR "estigma") AND ("natural language processing" OR "NLP" OR "text mining" OR "social media" OR "Twitter" OR "Reddit" OR "Instagram" OR "linguist*" OR "corpus" OR "tweets" OR "transformer*" OR "BERT" OR "large language model*")))) AND PUBYEAR < 2027 AND (LIMIT-TO(DOCTYPE,"ar") OR LIMIT-TO(DOCTYPE,"cp")) AND (LIMIT-TO(LANGUAGE,"English") OR LIMIT-TO(LANGUAGE,"Portuguese"))}
+
+\textbf{2. Web of Science Core Collection} (19/11/2026 | Campo: \texttt{TS=Topic} | Filtros: Article ou Proceeding Paper; EN/PT; $\le 2026$ | Bruto: 63; Filtrado: 59):\\
+\texttt{TS=(("attention deficit hyperactivity disorder" OR "attention-deficit/hyperactivity disorder" OR "ADHD" OR "TDAH" OR "transtorno do déficit de atenção e hiperatividade") AND (("sentiment analysis" OR "sentiment classification" OR "opinion mining" OR "emotion analysis" OR "emotion detection" OR "affective computing" OR "análise de sentimentos" OR "mineração de opinião" OR "análise de emoções") OR (("public sentiment" OR "emotional expression" OR "emotion dynamics" OR "valence" OR "arousal" OR "polarity" OR "stigma" OR "expressão emocional" OR "estigma") AND ("natural language processing" OR "NLP" OR "text mining" OR "social media" OR "Twitter" OR "Reddit" OR "Instagram" OR "linguist*" OR "corpus" OR "tweets" OR "transformer*" OR "BERT" OR "large language model*"))))}
+
+\textbf{3. IEEE Xplore} (Command Search em \texttt{All Metadata}; 1800--2026 | Total combinado: 71 = 62 núcleo + 9 ramo expandido):\\
+\emph{3a. Núcleo (17/11/2026; 62 registros):}
+\texttt{("All Metadata":"attention deficit hyperactivity disorder" OR "All Metadata":"attention-deficit/hyperactivity disorder" OR "All Metadata":ADHD OR "All Metadata":TDAH OR "All Metadata":"transtorno do déficit de atenção e hiperatividade") AND ("All Metadata":"sentiment analysis" OR "All Metadata":"sentiment classification" OR "All Metadata":"opinion mining" OR "All Metadata":"emotion analysis" OR "All Metadata":"emotion detection" OR "All Metadata":"affective computing" OR "All Metadata":"análise de sentimentos" OR "All Metadata":"mineração de opinião" OR "All Metadata":"análise de emoções")}\\
+\emph{3b. Ramo expandido PLN (19/11/2026; 9 registros):}
+\texttt{("All Metadata":"attention deficit hyperactivity disorder" OR "All Metadata":"attention-deficit/hyperactivity disorder" OR "All Metadata":ADHD OR "All Metadata":TDAH) AND ("All Metadata":"public sentiment" OR "All Metadata":"emotional expression" OR "All Metadata":"emotion dynamics" OR "All Metadata":valence OR "All Metadata":arousal OR "All Metadata":polarity OR "All Metadata":stigma) AND ("All Metadata":"natural language processing" OR "All Metadata":NLP OR "All Metadata":"text mining" OR "All Metadata":"social media" OR "All Metadata":Twitter OR "All Metadata":Reddit OR "All Metadata":corpus OR "All Metadata":BERT OR "All Metadata":"large language model")}
+
+\textbf{4. ACM Digital Library} (17/11/2026 | ACM Full-Text Collection; $\le 2026$ | Bruto/Filtrado: 5):\\
+\texttt{(Title:("attention deficit hyperactivity disorder" OR "attention-deficit/hyperactivity disorder" OR "ADHD" OR "TDAH" OR "transtorno do déficit de atenção e hiperatividade") OR Abstract:("attention deficit hyperactivity disorder" OR "attention-deficit/hyperactivity disorder" OR "ADHD" OR "TDAH" OR "transtorno do déficit de atenção e hiperatividade") OR Keyword:("attention deficit hyperactivity disorder" OR "attention-deficit/hyperactivity disorder" OR "ADHD" OR "TDAH" OR "transtorno do déficit de atenção e hiperatividade")) AND (Title:("sentiment analysis" OR "sentiment classification" OR "opinion mining" OR "emotion analysis" OR "emotion detection" OR "affective computing" OR "análise de sentimentos" OR "mineração de opinião" OR "análise de emoções") OR Abstract:("sentiment analysis" OR "sentiment classification" OR "opinion mining" OR "emotion analysis" OR "emotion detection" OR "affective computing" OR "análise de sentimentos" OR "mineração de opinião" OR "análise de emoções") OR Keyword:("sentiment analysis" OR "sentiment classification" OR "opinion mining" OR "emotion analysis" OR "emotion detection" OR "affective computing" OR "análise de sentimentos" OR "mineração de opinião" OR "análise de emoções"))}
+
+\textbf{5. APA PsycInfo via APA PsycNet} (17/11/2026 | Peer-Reviewed Journals; EN/PT; $\le 2026$ | Bruto: 8; Filtrado: 7):\\
+\texttt{(Title:("attention deficit hyperactivity disorder" OR "attention-deficit/hyperactivity disorder" OR "ADHD" OR "TDAH" OR "transtorno do déficit de atenção e hiperatividade") OR Abstract:("attention deficit hyperactivity disorder" OR "attention-deficit/hyperactivity disorder" OR "ADHD" OR "TDAH" OR "transtorno do déficit de atenção e hiperatividade") OR Subject:("attention deficit hyperactivity disorder" OR "attention-deficit/hyperactivity disorder" OR "ADHD" OR "TDAH" OR "transtorno do déficit de atenção e hiperatividade")) AND (Title:("sentiment analysis" OR "sentiment classification" OR "opinion mining" OR "emotion analysis" OR "emotion detection" OR "affective computing" OR "análise de sentimentos" OR "mineração de opinião" OR "análise de emoções") OR Abstract:("sentiment analysis" OR "sentiment classification" OR "opinion mining" OR "emotion analysis" OR "emotion detection" OR "affective computing" OR "análise de sentimentos" OR "mineração de opinião" OR "análise de emoções") OR Subject:("sentiment analysis" OR "sentiment classification" OR "opinion mining" OR "emotion analysis" OR "emotion detection" OR "affective computing" OR "análise de sentimentos" OR "mineração de opinião" OR "análise de emoções"))}
+
+\textbf{6. PubMed / MEDLINE via NCBI E-utilities} (18--19/11/2026 | $\le 2026$ | União exata: 25 = 12 núcleo $\cup$ 20 expandida):\\
+\emph{6a. Núcleo (12 registros):}
+\texttt{("attention deficit hyperactivity disorder"[Title/Abstract] OR "attention-deficit/hyperactivity disorder"[Title/Abstract] OR "ADHD"[Title/Abstract] OR "TDAH"[Title/Abstract] OR "transtorno do déficit de atenção e hiperatividade"[Title/Abstract]) AND ("sentiment analysis"[Title/Abstract] OR "sentiment classification"[Title/Abstract] OR "opinion mining"[Title/Abstract] OR "emotion analysis"[Title/Abstract] OR "emotion detection"[Title/Abstract] OR "affective computing"[Title/Abstract] OR "análise de sentimentos"[Title/Abstract] OR "mineração de opinião"[Title/Abstract] OR "análise de emoções"[Title/Abstract])}\\
+\emph{6b. Ramo expandido PLN (20 registros; 7 sobrepostos ao núcleo; 13 adicionais):}
+\texttt{("attention deficit hyperactivity disorder"[Title/Abstract] OR "attention-deficit/hyperactivity disorder"[Title/Abstract] OR "ADHD"[Title/Abstract] OR "TDAH"[Title/Abstract]) AND ("sentiment analysis"[Title/Abstract] OR "sentiment classification"[Title/Abstract] OR "opinion mining"[Title/Abstract] OR "emotion analysis"[Title/Abstract] OR "emotion detection"[Title/Abstract] OR "affective computing"[Title/Abstract] OR "public sentiment"[Title/Abstract] OR "emotional expression"[Title/Abstract] OR "emotion dynamics"[Title/Abstract] OR "valence"[Title/Abstract] OR "arousal"[Title/Abstract] OR "polarity"[Title/Abstract] OR "stigma"[Title/Abstract]) AND ("natural language processing"[Title/Abstract] OR "text mining"[Title/Abstract] OR "social media"[Title/Abstract] OR "twitter"[Title/Abstract] OR "reddit"[Title/Abstract] OR "instagram"[Title/Abstract] OR "linguist*"[Title/Abstract] OR "corpus"[Title/Abstract] OR "tweets"[Title/Abstract] OR "posts"[Title/Abstract] OR "transformer*"[Title/Abstract] OR "BERT"[Title/Abstract] OR "LLM*"[Title/Abstract] OR "large language model*"[Title/Abstract])}
+
+\textbf{7. ACL Anthology} (18/11/2026 | Catálogo oficial \texttt{acl.bib.gz}: 139.573 entradas, 90.112 com resumo | Recuperados: 7):\\
+Expressão regular \emph{case-insensitive} aplicada à concatenação \texttt{title + " " + abstract}:\\
+\texttt{\textbackslash b(?:adhd|\allowbreak tdah|\allowbreak attention[\textbackslash s-]+deficit)\textbackslash b} \textbf{AND} \texttt{\textbackslash b(?:affect(?:ive)?|\allowbreak sentiments?|\allowbreak emotions?|\allowbreak emotional|\allowbreak valence|\allowbreak arousal|\allowbreak opinions?|\allowbreak polarities|\allowbreak polarity|\allowbreak attitudes?|\allowbreak stigma)\textbackslash b}
+
+\textbf{8. SOL -- SBC OpenLib} (17/11/2026 | Todas as coleções SBC $\le 2026$ | Interseção: 0; Auditoria isolada: 55 TDAH / 69 ADHD):\\
+Pares conceituais executados no motor OJS (após HTTP~504 na consulta booleana longa única): \texttt{"TDAH" AND "análise de sentimentos"}; \texttt{"TDAH" AND "análise de emoções"}; \texttt{"TDAH" AND "mineração de opinião"}; \texttt{"TDAH" AND "computação afetiva"}; \texttt{"ADHD" AND "sentiment analysis"}; \texttt{"ADHD" AND "emotion analysis"}; \texttt{"ADHD" AND "opinion mining"}; \texttt{"ADHD" AND "affective computing"}; além das buscas isoladas \texttt{"TDAH"} (55 registros, desde 2010) e \texttt{"ADHD"} (69 registros, desde 2011).
+
+\textbf{9. SciELO} (17/11/2026 | All Indexes $\le 2026$ | Principal: 0; Exploratória ampla: 110):\\
+\texttt{("attention deficit hyperactivity disorder" OR "attention-deficit/hyperactivity disorder" OR ADHD OR TDAH OR "transtorno do déficit de atenção e hiperatividade") AND ("sentiment analysis" OR "sentiment classification" OR "opinion mining" OR "emotion analysis" OR "emotion detection" OR "affective computing" OR "análise de sentimentos" OR "mineração de opinião" OR "análise de emoções")}
+
+\textbf{10. LILACS / Portal Regional da BVS} (17--18/11/2026 | Status: bloqueada por HTTP~403 anti-bot):\\
+\texttt{tw:(("attention deficit hyperactivity disorder" OR "attention-deficit/hyperactivity disorder" OR ADHD OR TDAH OR "transtorno do déficit de atenção e hiperatividade") AND ("sentiment analysis" OR "sentiment classification" OR "opinion mining" OR "emotion analysis" OR "emotion detection" OR "affective computing" OR "análise de sentimentos" OR "mineração de opinião" OR "análise de emoções"))}
+
+\textbf{11. Verificação Complementar Brasileira -- BDTD, OASISBR e Expansão SOL/SciELO} (20/11/2026 | Fontes auxiliares):\\
+\emph{11a. BDTD (4 registros; 0 elegíveis) e OASISBR/IBICT (7 registros; 0 novos elegíveis), campo \texttt{AllFields}:}
+\texttt{(TDAH OR "déficit de atenção") AND ("linguagem natural" OR "mineração de texto" OR "análise de sentimentos" OR "análise de emoções" OR "mineração de opinião" OR "computação afetiva")} \;e\; \texttt{(TDAH OR ADHD) AND ("processamento de linguagem natural" OR PLN OR "mineração de texto" OR "text mining" OR BERT OR "redes sociais") AND (sentimento OR emoção OR emoções OR estigma OR valência OR polaridade)}\\
+\emph{11b. Expansão sobre prefixos DOI da SOL/SBC (\texttt{10.5753}: 101 registros) e SciELO (\texttt{10.1590}: 576 registros):}
+\texttt{(TDAH OR ADHD) AND (sentimento OR sentiment OR emocao OR emotion OR estigma OR stigma OR valencia OR valence)}
+
+\endgroup
+
+\end{document}
